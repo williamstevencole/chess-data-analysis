@@ -8,13 +8,13 @@ from src.data.queries import PHASES
 CAUSAS = ("jaque mate", "abandono", "tiempo", "tablas")
 NOMBRES = {"jaque mate": "Mate", "abandono": "Abandono", "tiempo": "Por tiempo",
            "tablas": "Tablas"}
-COLORES = {"jaque mate": "#2B2B2B", "abandono": "#3D7EA6",
-           "tiempo": "#ED4833", "tablas": "#E0A526"}
+COLORES = {"jaque mate": "#2B2B2B", "abandono": "#7B4EA3",
+           "tiempo": "#ED4833", "tablas": "#2A9D8F"}
 AREAS = {
-    "Mate": "#2B2B2B", "Abandono": "#3D7EA6",
-    "Por tiempo": "#ED4833", "Tablas": "#E0A526",
-    "Das mate": "#2B2B2B", "Rival abandona": "#3D7EA6",
-    "Ganas por tiempo": "#E0A526", "Recibes mate": "#8E1F12",
+    "Mate": "#2B2B2B", "Abandono": "#7B4EA3",
+    "Por tiempo": "#ED4833", "Tablas": "#2A9D8F",
+    "Das mate": "#2B2B2B", "Rival abandona": "#7B4EA3",
+    "Ganas por tiempo": "#2A9D8F", "Recibes mate": "#8E1F12",
     "Abandonas": "#ED4833", "Pierdes por tiempo": "#F9C7BE",
 }
 ESCALA = ((0, (243, 243, 243)), (0.5, (249, 199, 190)), (1, (237, 72, 51)))
