@@ -5,3 +5,6 @@ jupyter
 ipykernel
 pyarrow
 duckdb
+streamlit
+plotly
+openpyxl
