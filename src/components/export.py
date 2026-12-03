@@ -1,5 +1,3 @@
-"""Exportación a Excel de los agregados visibles."""
-
 import io
 
 import pandas as pd
@@ -11,10 +9,6 @@ def to_excel(
     sheets: dict[str, pd.DataFrame],
     detail: pd.DataFrame | None = None,
 ) -> bytes:
-    """Escribe cada DataFrame en su hoja y devuelve el .xlsx como bytes.
-
-    El detalle se trunca a EXPORT_DETAIL_LIMIT filas.
-    """
     buffer = io.BytesIO()
     with pd.ExcelWriter(buffer, engine="openpyxl") as writer:
         for nombre, df in sheets.items():
