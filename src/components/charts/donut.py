@@ -1,9 +1,6 @@
-"""Dona de distribución por ritmo."""
-
 import plotly.graph_objects as go
 
 from src import config
-from src.theme.plotly_theme import titulo
 
 
 def _compacto(n: int) -> str:
@@ -14,30 +11,37 @@ def _compacto(n: int) -> str:
     return f"{n:,}".replace(",", ".")
 
 
-def render(df, label_col: str, value_col: str, title: str) -> go.Figure:
+def render(df, label_col: str, value_col: str) -> go.Figure:
     total = int(df[value_col].sum())
     colores = [config.TC_COLORS.get(str(v), config.COLORS["draw"])
                for v in df[label_col]]
+    etiquetas = [config.TC_SHORT.get(str(v), str(v)) for v in df[label_col]]
+    plantillas = ["%{label}<br>(%{percent:.1%})" if v / max(total, 1) >= 0.02 else ""
+                  for v in df[value_col]]
     fig = go.Figure(
         go.Pie(
-            labels=df[label_col],
+            labels=etiquetas,
             values=df[value_col],
             hole=0.58,
-            textinfo="none",
-            texttemplate="%{label}<br>(%{percent:.1%})",
+            texttemplate=plantillas,
             textposition="outside",
-            textfont=dict(size=10, color=config.COLORS["text_secondary"]),
-            marker=dict(colors=colores, line=dict(color=config.COLORS["card"], width=2)),
+            textfont=dict(size=12, color=config.COLORS["tick"]),
+            marker=dict(colors=colores,
+                        line=dict(color=config.COLORS["plot_bg"], width=1)),
             sort=False,
+            direction="clockwise",
+            hovertemplate="%{label}<br>%{value:,} partidas<extra></extra>",
         )
     )
     fig.update_layout(
-        title=titulo(title),
         showlegend=False,
-        height=380,
-        margin=dict(l=30, r=30, t=58, b=20),
-        annotations=[dict(text=f'<span style="font-size:20px">{_compacto(total)}</span>'
-                              "<br>Total", showarrow=False,
-                          font=dict(size=12, color=config.COLORS["text"]))],
+        margin=dict(l=60, r=60, t=24, b=24),
+        annotations=[dict(
+            text=(f'<span style="font-size:24px">{_compacto(total)}</span>'
+                  "<br>Total"),
+            showarrow=False,
+            font=dict(size=14, color=config.COLORS["white"],
+                      family=config.FONT_SANS),
+        )],
     )
     return fig

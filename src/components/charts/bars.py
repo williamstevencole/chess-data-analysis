@@ -1,15 +1,13 @@
-"""Barras de resultados por ritmo y banda de Elo."""
-
 import plotly.graph_objects as go
 
 from src import config
-from src.theme.plotly_theme import titulo
+from utils.aperturas import ECO_GROUPS
 
 SERIES = (
-    ("white_pct", "Victorias blancas", config.COLORS["info"]),
-    ("black_pct", "Victorias negras", config.COLORS["black"]),
-    ("draw_pct", "Tablas", config.COLORS["draw"]),
-    ("other_pct", "Otros", "#475569"),
+    ("white_pct", "Victorias Blancas (1-0)", config.COLORS["info"]),
+    ("black_pct", "Victorias Negras (0-1)", config.COLORS["black"]),
+    ("draw_pct", "Tablas (1/2-1/2)", config.COLORS["draw"]),
+    ("other_pct", "Otros", "#3B4652"),
 )
 
 
@@ -29,8 +27,12 @@ def _series_h(color: str):
     return ("white", "black")
 
 
-def stacked_results(df, title: str, color: str = "todos",
-                    max_filas: int = 12) -> go.Figure:
+def _leyenda() -> dict:
+    return dict(orientation="h", yanchor="bottom", y=1.0, x=0, xanchor="left",
+                font=dict(size=11), traceorder="normal", itemwidth=30)
+
+
+def stacked_results(df, color: str = "todos", max_filas: int = 8) -> go.Figure:
     if "partidas" in df:
         df = df.nlargest(max_filas, "partidas").sort_values("partidas")
     etiquetas = [f"{config.TC_SHORT.get(tc, tc)} · {config.ELO_SHORT.get(b, b)}"
@@ -48,43 +50,103 @@ def stacked_results(df, title: str, color: str = "todos",
             hovertemplate="%{y}<br>%{x:.1f}%<extra>%{fullData.name}</extra>",
         ))
     fig.update_layout(
-        title=titulo(title),
         barmode="stack",
-        height=380,
-        xaxis_title="% de partidas",
-        xaxis_range=[0, 100],
-        legend=dict(orientation="h", yanchor="bottom", y=1.0, x=0,
-                    font=dict(size=10), traceorder="normal"),
-        margin=dict(l=45, r=18, t=96, b=42),
+        bargap=0.45,
+        xaxis=dict(range=[0, 100], tickvals=[0, 50, 100], ticksuffix="%"),
+        legend=_leyenda(),
+        margin=dict(l=10, r=18, t=30, b=24),
+    )
+    fig.update_yaxes(automargin=True)
+    return fig
+
+
+def loss_by_eco(df) -> go.Figure:
+    fig = go.Figure()
+    for tc in config.TC_ORDER:
+        parte = df[df["tc_type"] == tc]
+        if parte.empty:
+            continue
+        fig.add_trace(go.Bar(
+            x=parte["eco_group"], y=parte["loss_pct"], name=config.TC_SHORT[tc],
+            marker_color=config.TC_COLORS[tc],
+            text=[f"{v:.1f}%" for v in parte["loss_pct"]], textposition="outside",
+            cliponaxis=False,
+            hovertemplate="%{x}<br>%{y:.1f}%<extra>%{fullData.name}</extra>",
+        ))
+    techo = float(df["loss_pct"].max()) * 1.18 if len(df) else 100
+    fig.update_layout(
+        barmode="group",
+        bargap=0.3,
+        xaxis=dict(categoryorder="array", categoryarray=list(ECO_GROUPS)),
+        yaxis=dict(title="Tasa de derrota", ticksuffix="%", showgrid=True,
+                   range=[0, techo], automargin=True),
+        legend=dict(orientation="h", yanchor="bottom", y=1.0, x=0.5, xanchor="center"),
+        margin=dict(l=10, r=10, t=30, b=24),
     )
     return fig
 
 
-def horizontal_winrates(df, title: str, color: str = "todos") -> go.Figure:
+def horizontal_winrates(df, color: str = "todos") -> go.Figure:
     ordenado = df.sort_values("white_pct")
+    visibles = _series_h(color)
     fig = go.Figure()
-    if "white" in _series_h(color):
+    for clave, col, nombre, tono in (
+        ("black", "black_pct", "Victorias negras", config.COLORS["black"]),
+        ("white", "white_pct", "Victorias blancas", config.COLORS["info"]),
+    ):
+        if clave not in visibles:
+            continue
         fig.add_trace(go.Bar(
-            x=ordenado["white_pct"], y=ordenado["family"], orientation="h",
-            name="Victorias blancas", marker_color=config.COLORS["info"],
-            marker_cornerradius=3,
-            hovertemplate="%{y}<br>%{x:.1f}%<extra>Victorias blancas</extra>",
-        ))
-    if "black" in _series_h(color):
-        fig.add_trace(go.Bar(
-            x=ordenado["black_pct"], y=ordenado["family"], orientation="h",
-            name="Victorias negras", marker_color=config.COLORS["black"],
-            marker_cornerradius=3,
-            hovertemplate="%{y}<br>%{x:.1f}%<extra>Victorias negras</extra>",
+            x=ordenado[col], y=ordenado["family"], orientation="h",
+            name=nombre, marker_color=tono,
+            text=[f"{v:.1f}%" for v in ordenado[col]]
+            if clave == visibles[0] else None,
+            textposition="outside", cliponaxis=False, constraintext="none",
+            textfont=dict(size=11, color=config.COLORS["tick"]),
+            hovertemplate="%{y}<br>%{x:.1f}%<extra>" + nombre + "</extra>",
         ))
     fig.update_layout(
-        title=titulo(title),
         barmode="group",
-        height=380,
-        xaxis_title="% de victorias",
-        xaxis_range=[0, 100],
-        legend=dict(orientation="h", yanchor="bottom", y=1.0, x=0,
-                    font=dict(size=10)),
-        margin=dict(l=45, r=18, t=96, b=42),
+        bargap=0.28,
+        uniformtext=dict(minsize=11, mode="show"),
+        bargroupgap=0,
+        showlegend=False,
+        xaxis=dict(visible=False, range=[0, max(df[["white_pct", "black_pct"]]
+                                                .max().max() * 1.18, 1)]),
+        margin=dict(l=10, r=10, t=8, b=8),
     )
+    fig.update_yaxes(automargin=True)
+    return fig
+
+
+def abandon_by_family(df, max_familias: int = 10) -> go.Figure:
+    if df.empty:
+        return go.Figure()
+
+    df = df.nlargest(max_familias, "partidas").sort_values("abandon_pct")
+    mediana = df["abandon_pct"].median()
+    fig = go.Figure(go.Bar(
+        x=df["abandon_pct"],
+        y=df["family"],
+        orientation="h",
+        marker_color=[config.COLORS["warning"] if v >= mediana
+                      else config.COLORS["accent"] for v in df["abandon_pct"]],
+        text=[f"{v:.1f}%" for v in df["abandon_pct"]],
+        textposition="outside",
+        cliponaxis=False,
+        constraintext="none",
+        textfont=dict(size=11, color=config.COLORS["tick"]),
+        customdata=df[["avg_turns", "partidas"]],
+        hovertemplate=("%{y}<br>Abandono: %{x:.1f}%"
+                       "<br>Turnos medios: %{customdata[0]:.1f}"
+                       "<br>Partidas: %{customdata[1]:,}<extra></extra>"),
+    ))
+    fig.update_layout(
+        bargap=0.25,
+        uniformtext=dict(minsize=11, mode="show"),
+        showlegend=False,
+        xaxis=dict(visible=False, range=[0, max(df["abandon_pct"].max() * 1.18, 1)]),
+        margin=dict(l=10, r=10, t=8, b=8),
+    )
+    fig.update_yaxes(automargin=True)
     return fig

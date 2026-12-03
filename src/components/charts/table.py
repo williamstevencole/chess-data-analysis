@@ -1,40 +1,49 @@
-"""Tabla familia → variante ECO."""
-
 import streamlit as st
+
+from src import config
+
+PARTIDAS = "Total Partidas"
+BLANCAS = "Tasa de Victoria Blancas (%)"
+NEGRAS = "Tasa de Victoria Negras (%)"
+ABANDONO = "Tasa de Abandono (%)"
 
 RENOMBRES = {
     "ECO": "ECO",
-    "family": "Familia",
-    "Opening": "Variante",
-    "partidas": "Partidas",
-    "white_pct": "% Victorias blancas",
-    "black_pct": "% Victorias negras",
-    "abandon_pct": "% Abandono",
+    "family": "Familia (family)",
+    "Opening": "Variante (Opening)",
+    "partidas": PARTIDAS,
+    "white_pct": BLANCAS,
+    "black_pct": NEGRAS,
+    "abandon_pct": ABANDONO,
 }
 
 
 def prepare(df):
-    """Renombra columnas y redondea porcentajes para mostrar."""
     salida = df.rename(columns=RENOMBRES).copy()
-    for col in ("% Victorias blancas", "% Victorias negras", "% Abandono"):
+    for col in (BLANCAS, NEGRAS, ABANDONO):
         if col in salida:
             salida[col] = salida[col].round(1)
     return salida
 
 
-def render(df, title: str) -> None:
-    st.markdown(f"**{title}**")
+def _barra(color: str, maximo: float = 100, formato: str = "%.1f%%"):
+    return st.column_config.ProgressColumn(
+        min_value=0, max_value=maximo, format=formato, color=color)
+
+
+def render(df) -> None:
+    datos = prepare(df)
+    maximo = float(datos[PARTIDAS].max()) if PARTIDAS in datos and len(datos) else 1
     st.dataframe(
-        prepare(df),
+        datos,
         width="stretch",
+        height="stretch",
+        row_height=24,
         hide_index=True,
         column_config={
-            "Partidas": st.column_config.NumberColumn(format="%d"),
-            "% Victorias blancas": st.column_config.ProgressColumn(
-                min_value=0, max_value=100, format="%.1f%%"),
-            "% Victorias negras": st.column_config.ProgressColumn(
-                min_value=0, max_value=100, format="%.1f%%"),
-            "% Abandono": st.column_config.ProgressColumn(
-                min_value=0, max_value=100, format="%.1f%%"),
+            PARTIDAS: _barra("#64748B", maximo, "%d"),
+            BLANCAS: _barra(config.COLORS["accent"]),
+            NEGRAS: _barra(config.COLORS["accent"]),
+            ABANDONO: _barra(config.COLORS["warning"]),
         },
     )
