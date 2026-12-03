@@ -1,12 +1,12 @@
 [theme]
-base = "dark"
-primaryColor = "#D4AF37"
-backgroundColor = "#0F1216"
-secondaryBackgroundColor = "#1E2630"
-textColor = "#F4EFEA"
-borderColor = "#2C3640"
+base = "light"
+primaryColor = "#ED4833"
+backgroundColor = "#E6E6E6"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#2B2B2B"
+borderColor = "#C9C9C9"
 font = "Roboto Condensed, Arial Narrow, sans-serif"
-dataframeHeaderBackgroundColor = "#1E2630"
+dataframeHeaderBackgroundColor = "#F3F3F3"
 
 [[theme.fontFaces]]
 family = "Playfair Display"

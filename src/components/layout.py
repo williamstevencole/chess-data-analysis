@@ -68,8 +68,8 @@ def subtitle(active: str) -> None:
           <div class="subtitle-main">
             <div class="subtitle-label">TÍTULO PESTAÑA ACTUAL</div>
             <div class="subtitle-title"><span class="tab-num">{html.escape(meta["numero"])}</span>: {html.escape(meta["titulo"])}</div>
+            <div class="subtitle-desc">{html.escape(meta["descripcion"])}</div>
           </div>
-          <div class="subtitle-desc">{html.escape(meta["descripcion"])}</div>
         </div>
         """,
         unsafe_allow_html=True,

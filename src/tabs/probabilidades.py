@@ -48,7 +48,7 @@ def render(filters: Filters) -> None:
     with derecha:
         with chart_card("Riesgo de Desenlace por Fase de la Partida", "phase"):
             st.markdown(outcomes.phase_legend(data["phases"]), unsafe_allow_html=True)
-            _plot(outcomes.phase_area(data["phases"]))
+            _plot(outcomes.phase_lines(data["phases"]))
 
     titulo = ("Distribución de Turnos por Ritmo de Juego y Causa de Fin" if general
               else f"Turnos de tus Derrotas con {filters.view.title()} por Ritmo y Causa")

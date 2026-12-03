@@ -1,19 +1,22 @@
 :root {
-  --canvas: #0F1216;
-  --card: #181E24;
-  --border: #2C3640;
-  --text: #F4EFEA;
-  --text-2: #94A3B8;
-  --text-3: #6C7787;
-  --kpi-bg: #1E2630;
-  --plot-bg: #111518;
-  --success: #10B981;
-  --alert: #EF4444;
-  --gold: #D4AF37;
+  --canvas: #E6E6E6;
+  --card: #FFFFFF;
+  --border: #C9C9C9;
+  --line: #D0D0D0;
+  --text: #2B2B2B;
+  --ink: #2B2B2B;
+  --ink-2: #4A4A4A;
+  --text-2: #4A4A4A;
+  --text-3: #3D3D3D;
+  --kpi-bg: #FFFFFF;
+  --plot-bg: #FFFFFF;
+  --success: #2B2B2B;
+  --alert: #ED4833;
+  --gold: #ED4833;
   --serif: "Playfair Display", Georgia, serif;
   --s: min(calc(100vw / 1728), calc(100vh / 1117));
-  --bw-lg: max(4px, calc(8 * var(--s)));
-  --bw: max(3px, calc(6 * var(--s)));
+  --bw-lg: max(2px, calc(3 * var(--s)));
+  --bw: max(1.5px, calc(2 * var(--s)));
   --pad-x: calc(16 * var(--s));
   --content-h: calc(803 * var(--s));
   --kpi-h: calc(150 * var(--s));
@@ -81,7 +84,7 @@
   width: 100%;
   padding: 0 calc(10 * var(--s));
   border-radius: calc(16 * var(--s));
-  border: 2px solid var(--border);
+  border: 2px solid var(--line);
   box-shadow: none;
   justify-content: center;
   background: var(--card);
@@ -100,14 +103,14 @@
   font-size: max(12px, calc(19 * var(--s))) !important;
   line-height: 1.2 !important;
   font-weight: 500 !important;
-  color: var(--text) !important;
+  color: var(--ink) !important;
   white-space: normal !important;
   overflow: visible !important;
   text-overflow: clip !important;
   text-align: center;
 }
 .st-key-header_box .stButton button[kind="primary"] p {
-  color: var(--canvas) !important;
+  color: #FFFFFF !important;
   font-weight: 700 !important;
 }
 .st-key-header_box .stButton button div[data-testid="stMarkdownContainer"] {
@@ -120,7 +123,7 @@
   gap: calc(40 * var(--s));
   margin: 0 calc(-1 * var(--pad-x));
   padding: 0 calc(40 * var(--s)) calc(12 * var(--s));
-  border-bottom: max(3px, calc(5 * var(--s))) solid var(--border);
+  border-bottom: max(2px, calc(3 * var(--s))) solid var(--line);
   font-family: var(--serif);
 }
 .subtitle-main { flex: 0 1 auto; min-width: 0; }
@@ -136,13 +139,13 @@
 }
 .subtitle-title .tab-num { color: var(--gold); }
 .subtitle-desc {
-  flex: 1 1 auto;
-  max-width: calc(430 * var(--s));
-  color: var(--text-3);
-  font-size: max(11px, calc(15 * var(--s)));
-  line-height: 1.45;
+  margin-top: calc(6 * var(--s));
+  color: var(--text);
+  font-size: max(12px, calc(17 * var(--s)));
+  line-height: 1.4;
 }
 .stVerticalBlock[class*="st-key-tab_body_"] { gap: var(--row-gap); }
+
 
 .stVerticalBlock.st-key-filter_card {
   background: var(--card);
@@ -162,43 +165,44 @@
   font-family: var(--serif);
   font-size: calc(27 * var(--s));
   line-height: 1.33;
-  color: var(--text);
+  color: var(--ink);
   margin: 0 0 calc(4 * var(--s)) 3px;
 }
 .filter-section {
   font-family: var(--serif);
   font-size: max(12px, calc(16 * var(--s)));
-  color: var(--text);
+  color: var(--ink);
   margin-top: calc(14 * var(--s));
 }
 .st-key-f_turn { margin-top: calc(10 * var(--s)); }
 .slider-ends {
   display: flex;
   justify-content: space-between;
-  color: var(--text-2);
+  color: var(--ink-2);
   font-size: max(10px, calc(13 * var(--s)));
   margin-top: -12px;
 }
+[data-testid="stSlider"] [data-testid="stSliderTickBar"] { display: none !important; }
 [data-testid="stSlider"] [data-testid="stSliderThumbValue"] p {
   font-family: var(--serif);
   font-size: max(10px, calc(13 * var(--s)));
-  color: var(--text);
+  color: var(--ink);
 }
 [data-testid="stSlider"] div[style*="translate(-50%, -50%)"] {
-  background: #D9D9D9;
+  background: var(--gold);
   width: 14px;
   height: 14px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, .5);
 }
 .st-key-filter_card [data-testid="stButtonGroup"] button {
   background: var(--card);
-  border: 1.5px solid var(--border);
+  border: 1.5px solid var(--line);
   min-height: 0;
   padding: calc(3 * var(--s)) calc(10 * var(--s));
 }
 .st-key-filter_card [data-testid="stButtonGroup"] button p {
   font-family: var(--serif);
-  color: var(--text-2) !important;
+  color: var(--ink-2) !important;
   font-size: max(11px, calc(13 * var(--s))) !important;
 }
 .st-key-filter_card [data-testid="stButtonGroup"] button[kind="pillsActive"] {
@@ -206,7 +210,7 @@
   border-color: var(--gold);
 }
 .st-key-filter_card [data-testid="stButtonGroup"] button[kind="pillsActive"] p {
-  color: var(--canvas) !important;
+  color: #FFFFFF !important;
 }
 .st-key-filter_card [data-testid="stCaptionContainer"] p {
   font-size: max(10px, calc(12 * var(--s))) !important;
@@ -214,7 +218,7 @@
 }
 .st-key-filter_card [data-baseweb="select"] > div {
   background: var(--card);
-  border: 2.5px solid var(--border);
+  border: 2.5px solid var(--line);
   border-radius: 8px;
   min-height: 0;
   font-family: var(--serif);
@@ -254,10 +258,10 @@
   white-space: nowrap;
   font-family: var(--serif);
   font-size: max(13px, calc(20 * var(--s))) !important;
-  color: #F4F7F5 !important;
+  color: #FFFFFF !important;
 }
 .st-key-export_excel button:hover,
-.st-key-download_excel button:hover { background: #22C995 !important; }
+.st-key-download_excel button:hover { background: #4A4A4A !important; }
 .st-key-filter_card [data-testid="stCaptionContainer"] { text-align: center; }
 
 .kpi-card {
@@ -275,7 +279,7 @@
   overflow: hidden;
 }
 .kpi-label {
-  color: var(--text);
+  color: var(--ink);
   font-size: calc(21 * var(--s));
   line-height: 1.35;
 }
@@ -288,7 +292,7 @@
 }
 .kpi-value--md { font-size: calc(32 * var(--s)); }
 .kpi-value--sm { font-size: calc(26 * var(--s)); }
-.kpi-caption { color: var(--text); font-size: max(10px, calc(15 * var(--s))); }
+.kpi-caption { color: var(--ink); font-size: max(10px, calc(15 * var(--s))); }
 
 .stVerticalBlock[class*="st-key-card_"] {
   background: var(--card);
@@ -306,7 +310,7 @@
   font-family: var(--serif);
   font-size: calc(24 * var(--s));
   line-height: 1.25;
-  color: var(--text);
+  color: var(--ink);
   text-align: center;
   white-space: nowrap;
   overflow: hidden;
@@ -340,7 +344,7 @@
   gap: calc(14 * var(--s));
 }
 .rank-name {
-  color: var(--text);
+  color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -348,12 +352,12 @@
 .rank-pct { color: var(--success); white-space: nowrap; }
 .rank-bar {
   height: calc(22 * var(--s));
-  background: #4A4A55;
+  background: #D0D0D0;
 }
 .rank-bar span {
   display: block;
   height: 100%;
-  background: var(--success);
+  background: var(--gold);
 }
 [class*="st-key-card_"] > .stElementContainer:has(.heat-scroll) {
   flex: 1 1 0 !important;
@@ -382,7 +386,7 @@
   border: none;
   padding: calc(5 * var(--s)) calc(6 * var(--s));
   font-weight: 400;
-  color: var(--text);
+  color: var(--ink);
   text-align: center;
   overflow-wrap: normal;
 }
@@ -395,7 +399,7 @@
   position: sticky;
   top: 0;
   background: var(--plot-bg);
-  color: var(--text);
+  color: var(--ink);
   padding-left: 1px;
   padding-right: 1px;
   font-size: max(9px, calc(13 * var(--s)));
@@ -410,7 +414,7 @@
   column-gap: calc(12 * var(--s));
   font-size: max(9px, calc(12 * var(--s)));
   line-height: 1.4;
-  color: var(--text-2);
+  color: var(--ink-2);
 }
 .legend i {
   display: inline-block;

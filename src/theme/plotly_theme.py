@@ -3,7 +3,7 @@ import plotly.io as pio
 
 from src import config
 
-NOMBRE = "chess_dark"
+NOMBRE = "chess_light"
 
 
 def _eje() -> dict:
@@ -25,10 +25,9 @@ def register() -> None:
             plot_bgcolor=fondo,
             font=dict(color=config.COLORS["tick"], family=config.FONT_SANS,
                       size=11),
-            colorway=[config.COLORS["accent"], config.COLORS["white"],
-                      config.COLORS["black"], config.COLORS["gold"],
-                      config.COLORS["warning"], config.COLORS["info"],
-                      config.COLORS["draw"]],
+            colorway=[config.COLORS["info"], config.COLORS["warning"],
+                      config.COLORS["black"], config.COLORS["orange"],
+                      config.COLORS["draw"], config.COLORS["accent"]],
             xaxis=_eje(),
             yaxis=_eje(),
             margin=dict(l=40, r=16, t=16, b=36),

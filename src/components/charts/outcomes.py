@@ -8,17 +8,16 @@ from src.data.queries import PHASES
 CAUSAS = ("jaque mate", "abandono", "tiempo", "tablas")
 NOMBRES = {"jaque mate": "Mate", "abandono": "Abandono", "tiempo": "Por tiempo",
            "tablas": "Tablas"}
-COLORES = {"jaque mate": config.COLORS["info"], "abandono": config.COLORS["black"],
-           "tiempo": config.COLORS["warning"], "tablas": config.COLORS["draw"]}
+COLORES = {"jaque mate": "#2B2B2B", "abandono": "#3D7EA6",
+           "tiempo": "#ED4833", "tablas": "#E0A526"}
 AREAS = {
-    "Mate": config.COLORS["info"], "Abandono": config.COLORS["black"],
-    "Por tiempo": config.COLORS["warning"], "Tablas": config.COLORS["draw"],
-    "Das mate": "#047857", "Rival abandona": "#10B981",
-    "Ganas por tiempo": "#6EE7B7", "Recibes mate": "#991B1B",
-    "Abandonas": "#EF4444", "Pierdes por tiempo": "#FCA5A5",
+    "Mate": "#2B2B2B", "Abandono": "#3D7EA6",
+    "Por tiempo": "#ED4833", "Tablas": "#E0A526",
+    "Das mate": "#2B2B2B", "Rival abandona": "#3D7EA6",
+    "Ganas por tiempo": "#E0A526", "Recibes mate": "#8E1F12",
+    "Abandonas": "#ED4833", "Pierdes por tiempo": "#F9C7BE",
 }
-ESCALA = ((0, (27, 32, 36)), (0.35, (92, 83, 48)), (0.6, (181, 133, 43)),
-          (1, (200, 50, 60)))
+ESCALA = ((0, (243, 243, 243)), (0.5, (249, 199, 190)), (1, (237, 72, 51)))
 
 
 def _leyenda() -> dict:
@@ -57,14 +56,14 @@ def phase_legend(df) -> str:
     return f'<div class="legend">{chips}</div>'
 
 
-def phase_area(df) -> go.Figure:
+def phase_lines(df) -> go.Figure:
     fig = go.Figure()
     columnas = [c for c in df.columns if c not in ("fase", "partidas")]
-    for nombre in reversed(columnas):
+    for nombre in columnas:
         fig.add_trace(go.Scatter(
-            x=df["fase"], y=df[nombre], name=nombre, mode="lines",
-            stackgroup="uno", groupnorm="percent",
-            line=dict(width=1.5, color=AREAS[nombre]),
+            x=df["fase"], y=df[nombre], name=nombre, mode="lines+markers",
+            line=dict(width=2.5, color=AREAS[nombre]),
+            marker=dict(size=7, color=AREAS[nombre]),
             hovertemplate="Turnos %{x}<br>%{y:.1f}%<extra>" + nombre + "</extra>",
         ))
     fig.update_layout(

@@ -4,10 +4,9 @@ from src import config
 from utils.aperturas import ECO_GROUPS
 
 SERIES = (
-    ("white_pct", "Victorias Blancas (1-0)", config.COLORS["info"]),
-    ("black_pct", "Victorias Negras (0-1)", config.COLORS["black"]),
-    ("draw_pct", "Tablas (1/2-1/2)", config.COLORS["draw"]),
-    ("other_pct", "Otros", "#3B4652"),
+    ("white_pct", "Victorias Blancas (1-0)", "#2B2B2B"),
+    ("black_pct", "Victorias Negras (0-1)", "#ED4833"),
+    ("draw_pct", "Tablas (1/2-1/2)", "#9A9A9A"),
 )
 
 

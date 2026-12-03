@@ -41,7 +41,7 @@ def render(df) -> None:
         row_height=24,
         hide_index=True,
         column_config={
-            PARTIDAS: _barra("#64748B", maximo, "%d"),
+            PARTIDAS: _barra("#7A7A7A", maximo, "%d"),
             BLANCAS: _barra(config.COLORS["accent"]),
             NEGRAS: _barra(config.COLORS["accent"]),
             ABANDONO: _barra(config.COLORS["warning"]),
