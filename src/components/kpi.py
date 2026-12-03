@@ -1,5 +1,3 @@
-"""Tarjetas de KPI en HTML."""
-
 import html
 
 import streamlit as st
@@ -7,28 +5,26 @@ import streamlit as st
 from src import config
 
 
-def card(label: str, value: str, accent: str | None = None) -> None:
-    """Dibuja una tarjeta KPI.
-
-    El acento solo colorea la cifra; las métricas neutrales (volumen,
-    duración) se muestran en blanco.
-    """
+def card(label: str, value: str, accent: str | None = None,
+         caption: str | None = None) -> None:
     color = accent or config.COLORS["gold"]
-    valor = config.COLORS["text"] if color == config.COLORS["info"] else color
+    tam = "" if len(value) <= 10 else (" kpi-value--md" if len(value) <= 18 else " kpi-value--sm")
+    pie = (f'<div class="kpi-caption">{html.escape(caption)}</div>'
+           if caption else "")
     st.markdown(
         f"""
         <div class="kpi-card">
           <div class="kpi-label">{html.escape(label)}</div>
-          <div class="kpi-value" style="color:{html.escape(valor)}">{html.escape(value)}</div>
+          <div class="kpi-value{tam}" style="color:{html.escape(color)}">{html.escape(value)}</div>
+          {pie}
         </div>
         """,
         unsafe_allow_html=True,
     )
 
 
-def row(cards: list[tuple[str, str, str]]) -> None:
-    """Dibuja una fila de tarjetas: (etiqueta, valor, color de acento)."""
-    columnas = st.columns(len(cards))
-    for col, (label, value, accent) in zip(columnas, cards):
+def row(cards: list[tuple]) -> None:
+    columnas = st.columns(len(cards), gap="small")
+    for col, datos in zip(columnas, cards):
         with col:
-            card(label, value, accent)
+            card(*datos)
