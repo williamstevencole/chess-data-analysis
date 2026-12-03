@@ -3,12 +3,13 @@ import streamlit as st
 from src.components import filters as filters_ui
 from src.components import layout
 from src.data import loader
-from src.tabs import aperturas, panorama, probabilidades, recomendador
+from src.tabs import aperturas, introduccion, panorama, probabilidades, recomendador
 from src.theme import load
 from src.theme import plotly_theme
 
 
 TABS = {
+    "introduccion": introduccion,
     "panorama": panorama,
     "aperturas": aperturas,
     "probabilidades": probabilidades,
@@ -32,11 +33,16 @@ def main() -> None:
         )
         return
 
-    st.session_state.setdefault("tab", "panorama")
+    st.session_state.setdefault("tab", "introduccion")
     activa = st.session_state["tab"]
 
     layout.header(activa)
     layout.subtitle(activa)
+
+    if activa == "introduccion":
+        with st.container(key="tab_body_introduccion"):
+            TABS[activa].render()
+        return
 
     izquierda, derecha = st.columns([324, 1336], gap="medium")
     with izquierda:

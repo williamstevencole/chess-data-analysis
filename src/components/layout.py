@@ -4,6 +4,12 @@ from contextlib import contextmanager
 import streamlit as st
 
 TABS = {
+    "introduccion": {
+        "boton": "Introducción al dashboard",
+        "numero": "INICIO",
+        "titulo": "BIENVENIDA AL DASHBOARD",
+        "descripcion": "Qué muestra el dashboard, cómo usar los filtros y dónde leer el manual.",
+    },
     "panorama": {
         "boton": "Panorama competitivo y dinámica por ritmo",
         "numero": "TAB 1",
@@ -42,7 +48,7 @@ def _ir(clave: str) -> None:
 
 def header(active: str) -> None:
     with st.container(key="header_box"):
-        titulo, *chips = st.columns([3.6, 1, 1, 1, 1], gap="small",
+        titulo, *chips = st.columns([3.8] + [1] * len(TABS), gap="small",
                                     vertical_alignment="center")
         with titulo:
             st.markdown(
