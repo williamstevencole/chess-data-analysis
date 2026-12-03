@@ -1,10 +1,23 @@
 [theme]
 base = "dark"
-primaryColor = "#F59E0B"
+primaryColor = "#D4AF37"
 backgroundColor = "#0F1216"
 secondaryBackgroundColor = "#1E2630"
-textColor = "#FFFFFF"
-font = "sans serif"
+textColor = "#F4EFEA"
+borderColor = "#2C3640"
+font = "Roboto Condensed, Arial Narrow, sans-serif"
+dataframeHeaderBackgroundColor = "#1E2630"
+
+[[theme.fontFaces]]
+family = "Playfair Display"
+url = "app/static/fonts/PlayfairDisplay.ttf"
+weight = "400 900"
+
+[[theme.fontFaces]]
+family = "Roboto Condensed"
+url = "app/static/fonts/RobotoCondensed.ttf"
+weight = "100 900"
 
 [server]
 headless = true
+enableStaticServing = true

@@ -1,5 +1,3 @@
-"""Plantilla Plotly alineada con la paleta del dashboard."""
-
 import plotly.graph_objects as go
 import plotly.io as pio
 
@@ -8,46 +6,35 @@ from src import config
 NOMBRE = "chess_dark"
 
 
-def titulo(texto: str) -> dict:
-    """Título centrado con la tipografía serif del dashboard.
-
-    Se pasa como dict porque `title_text=` descarta la configuración de la
-    plantilla (x, xanchor y fuente).
-    """
+def _eje() -> dict:
     return dict(
-        text=texto, x=0.5, xanchor="center",
-        font=dict(family="Georgia, 'Times New Roman', serif", size=16,
-                  color=config.COLORS["text"]),
+        gridcolor=config.COLORS["grid"],
+        zerolinecolor=config.COLORS["grid"],
+        linecolor=config.COLORS["grid"],
+        showgrid=False,
+        tickfont=dict(size=11, color=config.COLORS["tick"]),
+        title=dict(font=dict(size=12, color=config.COLORS["tick"])),
     )
 
 
 def register() -> None:
-    fondo = config.COLORS["card"]
+    fondo = config.COLORS["plot_bg"]
     pio.templates[NOMBRE] = go.layout.Template(
         layout=go.Layout(
             paper_bgcolor=fondo,
             plot_bgcolor=fondo,
-            font=dict(color=config.COLORS["text_secondary"],
-                      family="Inter, Arial, sans-serif", size=12),
-            title=titulo(""),
+            font=dict(color=config.COLORS["tick"], family=config.FONT_SANS,
+                      size=11),
             colorway=[config.COLORS["accent"], config.COLORS["white"],
                       config.COLORS["black"], config.COLORS["gold"],
                       config.COLORS["warning"], config.COLORS["info"],
                       config.COLORS["draw"]],
-            xaxis=dict(gridcolor=config.COLORS["grid"],
-                       zerolinecolor=config.COLORS["grid"],
-                       linecolor=config.COLORS["border"],
-                       tickfont=dict(size=10,
-                                     color=config.COLORS["text_secondary"])),
-            yaxis=dict(gridcolor=config.COLORS["grid"],
-                       zerolinecolor=config.COLORS["grid"],
-                       linecolor=config.COLORS["border"],
-                       tickfont=dict(size=10,
-                                     color=config.COLORS["text_secondary"])),
-            margin=dict(l=45, r=18, t=58, b=42),
+            xaxis=_eje(),
+            yaxis=_eje(),
+            margin=dict(l=40, r=16, t=16, b=36),
+            hoverlabel=dict(font=dict(family=config.FONT_SANS)),
             legend=dict(bgcolor="rgba(0,0,0,0)",
-                        font=dict(size=10,
-                                  color=config.COLORS["text_secondary"])),
+                        font=dict(size=11, color=config.COLORS["tick"])),
         )
     )
     pio.templates.default = NOMBRE

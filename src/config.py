@@ -1,5 +1,3 @@
-"""Constantes compartidas por la app y las consultas."""
-
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -29,27 +27,31 @@ MIN_GAMES = 500
 EARLY_ABANDON_TURNS = 20
 EXPORT_DETAIL_LIMIT = 100_000
 
-# Paleta del dashboard.
 COLORS = {
     "canvas": "#0F1216",
     "card": "#181E24",
     "border": "#2C3640",
-    "text": "#FFFFFF",
+    "text": "#F4EFEA",
     "text_secondary": "#94A3B8",
     "kpi_bg": "#1E2630",
+    "plot_bg": "#111518",
     "info": "#38BDF8",
     "accent": "#10B981",
     "warning": "#EF4444",
-    "gold": "#F59E0B",
+    "gold": "#D4AF37",
+    "orange": "#F59E0B",
     "white": "#F8FAFC",
     "black": "#A855F7",
     "draw": "#64748B",
     "muted": "#64748B",
-    "grid": "#2C3640",
-    "chip": "#CBD5E1",
+    "grid": "#262D35",
+    "chip": "#94A3B8",
+    "tick": "#D6DCE4",
 }
 
-# Dos colores por ritmo: el de la dona y el que se repite en leyendas.
+FONT_SERIF = "Playfair Display, Georgia, serif"
+FONT_SANS = "Roboto Condensed, Arial Narrow, Arial, sans-serif"
+
 TC_COLORS = {
     "bullet": "#EF4444",
     "blitz": "#F59E0B",
