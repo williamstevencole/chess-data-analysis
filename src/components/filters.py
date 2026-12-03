@@ -66,6 +66,16 @@ def current_filters(active_tab: str = "panorama") -> Filters:
     )
 
 
+def _reiniciar() -> None:
+    st.session_state["f_turn"] = DEFAULT_TURNOS
+    st.session_state["f_tc"] = []
+    st.session_state["f_elo"] = []
+    st.session_state["f_color"] = []
+    st.session_state["f_family"] = "Todas"
+    st.session_state["f_view"] = "General"
+    st.session_state["f_side"] = "Blancas"
+
+
 def _boton_excel(f: Filters, active_tab: str) -> None:
     generar, archivo = EXCEL[active_tab]
     clave = (active_tab, f.side, f.view, *filter_key(f))
@@ -140,5 +150,7 @@ def render_card(active_tab: str = "panorama") -> Filters:
                          label_visibility="collapsed")
 
         filtros = current_filters(active_tab)
+        st.button("Restablecer filtros", key="reset_filters", on_click=_reiniciar,
+                  width="stretch")
         _boton_excel(filtros, active_tab)
     return filtros
