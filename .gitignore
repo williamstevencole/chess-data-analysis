@@ -6,3 +6,4 @@ datasets/
 data/processed/
 .streamlit/secrets.toml
 .streamlit/cache/
+static/manual_de_usuario.pdf
