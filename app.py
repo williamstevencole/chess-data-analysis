@@ -1,13 +1,19 @@
-"""Entrada del dashboard: monta tema, cabecera, filtros y pestaña activa."""
-
 import streamlit as st
 
 from src.components import filters as filters_ui
 from src.components import layout
 from src.data import loader
-from src.tabs import aperturas, panorama
+from src.tabs import aperturas, panorama, probabilidades, recomendador
 from src.theme import load
 from src.theme import plotly_theme
+
+
+TABS = {
+    "panorama": panorama,
+    "aperturas": aperturas,
+    "probabilidades": probabilidades,
+    "recomendador": recomendador,
+}
 
 
 def main() -> None:
@@ -30,16 +36,15 @@ def main() -> None:
     activa = st.session_state["tab"]
 
     layout.header(activa)
-    layout.subtitle(activa, filters_ui.current_filters())
+    layout.subtitle(activa)
 
-    izquierda, derecha = st.columns([1, 3.3], gap="large")
+    izquierda, derecha = st.columns([324, 1336], gap="medium")
     with izquierda:
         filtros = filters_ui.render_card(activa)
     with derecha:
-        if activa == "panorama":
-            panorama.render(filtros)
-        else:
-            aperturas.render(filtros)
+        espacios = {clave: st.empty() for clave in TABS}
+        with espacios[activa].container(key=f"tab_body_{activa}"):
+            TABS[activa].render(filtros)
 
 
 main()

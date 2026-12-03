@@ -1,10 +1,9 @@
-"""Pestaña 1: panorama competitivo y dinámica por ritmo."""
-
 import streamlit as st
 
 from src import config
 from src.components import kpi
 from src.components.charts import bars, donut, heatmap
+from src.components.layout import chart_card
 from src.data import panel
 from src.data.queries import Filters
 
@@ -31,33 +30,27 @@ def render(filters: Filters) -> None:
         return
 
     kpi.row([
-        ("Volumen total de partidas", _fmt_int(kpis["total"]), config.COLORS["info"]),
+        ("Volumen total de partidas", _fmt_int(kpis["total"]), config.COLORS["gold"]),
         ("Tasa de victorias de blancas", _pct(kpis["white_win_pct"]), config.COLORS["accent"]),
         ("Tasa de victorias de negras", _pct(kpis["black_win_pct"]), config.COLORS["black"]),
-        ("Promedio de turnos", f"{kpis['avg_turns']:.0f}", config.COLORS["info"]),
+        ("Promedio de turnos por partida", f"{kpis['avg_turns']:.0f}", config.COLORS["gold"]),
     ])
-    st.markdown('<div class="gap-kpi"></div>', unsafe_allow_html=True)
 
-    izquierda, derecha = st.columns([1, 1.5], gap="medium")
+    izquierda, derecha = st.columns(2, gap="small")
     with izquierda:
-        with st.container(border=True):
+        with chart_card("Distribución de partidas y ritmo de juego", "donut"):
             st.plotly_chart(
-                donut.render(data["by_tc"], "tc_type", "partidas",
-                             "Distribución de partidas y ritmo de juego"),
-                width="stretch", config=PLOT,
+                donut.render(data["by_tc"], "tc_type", "partidas"),
+                width="stretch", config=PLOT, theme=None, height="stretch",
             )
     with derecha:
-        with st.container(border=True):
+        with chart_card("Proporción de Resultados por Ritmo y Tipo de Jugador",
+                        "results"):
             st.plotly_chart(
-                bars.stacked_results(
-                    data["by_tc_elo"],
-                    "Proporción de resultados por ritmo y tipo de jugador",
-                    color=filters.color),
-                width="stretch", config=PLOT,
+                bars.stacked_results(data["by_tc_elo"]),
+                width="stretch", config=PLOT, theme=None, height="stretch",
             )
 
-    with st.container(border=True):
-        st.plotly_chart(
-            heatmap.render(data["heatmap"], "Actividad de juego por día y hora"),
-            width="stretch", config=PLOT,
-        )
+    with chart_card("Actividad de Juego por Día y Hora", "heatmap"):
+        st.plotly_chart(heatmap.render(data["heatmap"]),
+                        width="stretch", config=PLOT, theme=None, height="stretch")
