@@ -1,9 +1,3 @@
-"""Agregados de cada pestaña, cacheados por Streamlit.
-
-Es la única capa que combina loader + queries + exportación: las pestañas
-piden datos ya listos y no conocen DuckDB.
-"""
-
 import streamlit as st
 
 from src.components import export
@@ -46,6 +40,54 @@ def aperturas_excel(filters: Filters) -> bytes:
             "Top familias": queries.top_families(conn, filters),
             "Perfil por familia": queries.family_profile(conn, filters),
             "Variantes ECO": queries.opening_variants(conn, filters),
+        },
+        detail=queries.detail_games(conn, filters),
+    )
+
+
+@st.cache_data(show_spinner=False)
+def reloj(filters: Filters) -> dict:
+    conn = loader.get_connection()
+    return {
+        "kpis": queries.clock_kpis(conn, filters),
+        "families": queries.family_outcomes(conn, filters),
+        "phases": queries.phase_outcomes(conn, filters),
+        "turns": queries.turn_distribution(conn, filters),
+    }
+
+
+@st.cache_data(show_spinner=False)
+def recomendador(filters: Filters) -> dict:
+    conn = loader.get_connection()
+    return {
+        "kpis": queries.recommendation(conn, filters),
+        "white": queries.top_openings(conn, filters, "blancas"),
+        "black": queries.top_openings(conn, filters, "negras"),
+        "eco": queries.loss_by_eco_tc(conn, filters),
+    }
+
+
+@st.cache_data(show_spinner=False)
+def reloj_excel(filters: Filters) -> bytes:
+    conn = loader.get_connection()
+    return export.to_excel(
+        {
+            "Desenlace por familia": queries.family_outcomes(conn, filters),
+            "Desenlace por fase": queries.phase_outcomes(conn, filters),
+            "Turnos por ritmo": queries.turn_distribution(conn, filters),
+        },
+        detail=queries.detail_games(conn, filters),
+    )
+
+
+@st.cache_data(show_spinner=False)
+def recomendador_excel(filters: Filters) -> bytes:
+    conn = loader.get_connection()
+    return export.to_excel(
+        {
+            "Top blancas": queries.top_openings(conn, filters, "blancas"),
+            "Top negras": queries.top_openings(conn, filters, "negras"),
+            "Derrota por ECO y ritmo": queries.loss_by_eco_tc(conn, filters),
         },
         detail=queries.detail_games(conn, filters),
     )

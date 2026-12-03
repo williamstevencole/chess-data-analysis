@@ -1,5 +1,3 @@
-"""Consultas agregadas sobre la vista `games`. Sin dependencias de Streamlit."""
-
 from dataclasses import dataclass
 
 import pandas as pd
@@ -13,8 +11,10 @@ class Filters:
     turn_max: int = 300
     tc_types: tuple[str, ...] = ()
     elo_bands: tuple[str, ...] = ()
-    color: str = "todos"  # todos | blancas | negras
-    families: tuple[str, ...] = ()  # vacío = todas
+    color: str = "todos"
+    families: tuple[str, ...] = ()
+    side: str = "blancas"
+    view: str = "general"
 
 
 def _where(filters: Filters) -> tuple[str, list]:
@@ -36,7 +36,6 @@ def _where(filters: Filters) -> tuple[str, list]:
 
 
 def family_options(conn) -> list[str]:
-    """Familias de apertura ordenadas por volumen."""
     return conn.execute(
         "select family from games group by 1 order by count(*) desc, family"
     ).df()["family"].tolist()
@@ -203,3 +202,181 @@ def detail_games(conn, filters: Filters,
         """,
         [*params, limit],
     ).df()
+
+
+PHASES = ("1-10", "11-20", "21-30", "31-40", "41-50", "51+")
+LOSS = {"blancas": "0-1", "negras": "1-0"}
+WIN = {"blancas": "1-0", "negras": "0-1"}
+
+
+def outcome_conditions(view: str) -> dict[str, str]:
+    if view == "general":
+        return {
+            "Mate": "ended_by = 'jaque mate'",
+            "Abandono": "ended_by = 'abandono'",
+            "Por tiempo": "ended_by = 'tiempo'",
+            "Tablas": "ended_by = 'tablas'",
+        }
+    gana, pierde = f"Result = '{WIN[view]}'", f"Result = '{LOSS[view]}'"
+    return {
+        "Das mate": f"ended_by = 'jaque mate' and {gana}",
+        "Recibes mate": f"ended_by = 'jaque mate' and {pierde}",
+        "Rival abandona": f"ended_by = 'abandono' and {gana}",
+        "Abandonas": f"ended_by = 'abandono' and {pierde}",
+        "Ganas por tiempo": f"ended_by = 'tiempo' and {gana}",
+        "Pierdes por tiempo": f"ended_by = 'tiempo' and {pierde}",
+        "Tablas": "Result = '1/2-1/2'",
+    }
+
+
+def _outcome_columns(view: str) -> str:
+    return ", ".join(
+        f'100.0 * count(*) filter (where {condicion}) / count(*) as "{nombre}"'
+        for nombre, condicion in outcome_conditions(view).items()
+    )
+
+
+def clock_kpis(conn, filters: Filters) -> dict:
+    where, params = _where(filters)
+    extra = ("" if filters.view == "general"
+             else f" and Result = '{LOSS[filters.view]}'")
+    total, tiempo, abandono, critico = conn.execute(
+        f"""
+        select count(*),
+               100.0 * count(*) filter (where ended_by = 'tiempo'{extra}) / nullif(count(*), 0),
+               100.0 * count(*) filter (where ended_by = 'abandono'{extra}) / nullif(count(*), 0),
+               median(turnos) filter (where ended_by = 'tiempo'{extra})
+        from games where {where}
+        """,
+        params,
+    ).fetchone()
+    return {"total": total, "time_pct": tiempo, "abandon_pct": abandono,
+            "critical_turn": critico}
+
+
+def family_outcomes(conn, filters: Filters,
+                    min_games: int = config.MIN_GAMES) -> pd.DataFrame:
+    where, params = _where(filters)
+    return conn.execute(
+        f"""
+        select family, count(*) as partidas, {_outcome_columns(filters.view)}
+        from games where {where}
+        group by 1 having count(*) >= ?
+        order by partidas desc, family
+        """,
+        [*params, min_games],
+    ).df()
+
+
+def phase_outcomes(conn, filters: Filters) -> pd.DataFrame:
+    where, params = _where(filters)
+    casos = " ".join(f"when turnos <= {10 * (i + 1)} then {i}"
+                     for i in range(len(PHASES) - 1))
+    df = conn.execute(
+        f"""
+        select case {casos} else {len(PHASES) - 1} end as orden,
+               count(*) as partidas, {_outcome_columns(filters.view)}
+        from games where {where}
+        group by 1 order by 1
+        """,
+        params,
+    ).df()
+    df.insert(0, "fase", [PHASES[int(i)] for i in df["orden"]])
+    return df.drop(columns="orden")
+
+
+def turn_distribution(conn, filters: Filters) -> pd.DataFrame:
+    where, params = _where(filters)
+    if filters.view != "general":
+        where += f" and Result = '{LOSS[filters.view]}'"
+    return conn.execute(
+        f"""
+        with base as (
+          select tc_type, ended_by, turnos from games
+          where {where} and ended_by <> 'otro' and tc_type <> 'otro'
+        ),
+        q as (
+          select tc_type, ended_by, count(*) as partidas,
+                 quantile_cont(turnos, 0.25) as q1,
+                 median(turnos) as mediana,
+                 quantile_cont(turnos, 0.75) as q3
+          from base group by 1, 2
+        )
+        select q.tc_type, q.ended_by, q.partidas, q.q1, q.mediana, q.q3,
+               min(b.turnos) filter (where b.turnos >= q.q1 - 1.5 * (q.q3 - q.q1)) as bajo,
+               max(b.turnos) filter (where b.turnos <= q.q3 + 1.5 * (q.q3 - q.q1)) as alto
+        from q join base b using (tc_type, ended_by)
+        group by all
+        order by 1, 2
+        """,
+        params,
+    ).df()
+
+
+def top_openings(conn, filters: Filters, side: str, limit: int = 5,
+                 min_games: int = config.MIN_GAMES) -> pd.DataFrame:
+    where, params = _where(filters)
+    nombre = "Opening" if filters.families else "family"
+    return conn.execute(
+        f"""
+        select {nombre} as apertura, mode(ECO::varchar) as eco, count(*) as partidas,
+               100.0 * count(*) filter (where Result = ?) / count(*) as win_pct,
+               100.0 * count(*) filter (where Result = ?) / count(*) as loss_pct
+        from games where {where} and opening_side = ?
+        group by 1 having count(*) >= ?
+        order by win_pct desc, partidas desc, apertura
+        limit ?
+        """,
+        [WIN[side], LOSS[side], *params, side, min_games, limit],
+    ).df()
+
+
+def loss_by_eco_tc(conn, filters: Filters,
+                   min_games: int = config.MIN_GAMES) -> pd.DataFrame:
+    where, params = _where(filters)
+    return conn.execute(
+        f"""
+        select eco_group, tc_type, count(*) as partidas,
+               100.0 * count(*) filter (where Result = ?) / count(*) as loss_pct
+        from games where {where} and eco_group <> 'sin dato' and tc_type <> 'otro'
+        group by 1, 2 having count(*) >= ?
+        order by 1, 2
+        """,
+        [LOSS[filters.side], *params, min_games],
+    ).df()
+
+
+def recommendation(conn, filters: Filters,
+                   min_games: int = config.MIN_GAMES) -> dict:
+    where, params = _where(filters)
+    derrota = LOSS[filters.side]
+    base = conn.execute(
+        f"select 100.0 * count(*) filter (where Result = ?) / nullif(count(*), 0) "
+        f"from games where {where}",
+        [derrota, *params],
+    ).fetchone()[0]
+
+    def mejor(columna: str):
+        return conn.execute(
+            f"""
+            select {columna},
+                   100.0 * count(*) filter (where Result = ?) / count(*) as loss_pct
+            from games where {where} and eco_group <> 'sin dato' and tc_type <> 'otro'
+            group by 1 having count(*) >= ?
+            order by loss_pct, 1
+            limit 1
+            """,
+            [derrota, *params, min_games],
+        ).fetchone()
+
+    grupo, ritmo = mejor("eco_group"), mejor("tc_type")
+    aperturas = top_openings(conn, filters, filters.side, 1, min_games)
+    apertura = None if aperturas.empty else aperturas.iloc[0]
+    return {
+        "total_loss_pct": base,
+        "eco_group": grupo[0] if grupo else None,
+        "eco_group_loss_pct": grupo[1] if grupo else None,
+        "tc_type": ritmo[0] if ritmo else None,
+        "opening": None if apertura is None else apertura["apertura"],
+        "reduction": None if apertura is None else base - float(apertura["loss_pct"]),
+    }
