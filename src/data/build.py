@@ -1,17 +1,14 @@
-"""Convierte el CSV enriquecido en un Parquet listo para consultar."""
-
 from pathlib import Path
 
 import pandas as pd
 
-DERIVED_COLUMNS = ["weekday", "hour", "eco_letter"]
+from utils.aperturas import desenlace, eco_group, opening_side
+
+DERIVED_COLUMNS = ["weekday", "hour", "eco_letter", "eco_group", "opening_side",
+                   "desenlace_blancas", "desenlace_negras"]
 
 
 def build_parquet(csv_path: str | Path, parquet_path: str | Path) -> int:
-    """Lee el CSV, añade columnas derivadas y escribe Parquet comprimido.
-
-    Devuelve el número de filas escritas.
-    """
     csv_path = Path(csv_path)
     parquet_path = Path(parquet_path)
     parquet_path.parent.mkdir(parents=True, exist_ok=True)
@@ -25,6 +22,12 @@ def build_parquet(csv_path: str | Path, parquet_path: str | Path) -> int:
         .dt.hour.astype("Int64")
     )
     df["eco_letter"] = df["ECO"].astype("string").str[0].fillna("?")
+    df["eco_group"] = df["ECO"].map(eco_group)
+    df["opening_side"] = df["family"].map(opening_side)
+    for color in ("blancas", "negras"):
+        df[f"desenlace_{color}"] = [
+            desenlace(r, e, color) for r, e in zip(df["Result"], df["ended_by"])
+        ]
 
     df.to_parquet(parquet_path, index=False, compression="zstd")
 
