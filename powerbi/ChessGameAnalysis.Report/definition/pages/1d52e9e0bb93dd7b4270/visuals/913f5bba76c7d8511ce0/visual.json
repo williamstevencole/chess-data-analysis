@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "fact_partida"
                     }
                   },
                   "Property": "Tasa Abandono Global"
                 }
               },
-              "queryRef": "partidas_limpias.Tasa Abandono Global",
+              "queryRef": "fact_partida.Tasa Abandono Global",
               "nativeQueryRef": "Tasa Abandono Global"
             }
           ]
@@ -62,7 +62,7 @@
             }
           },
           "selector": {
-            "metadata": "partidas_limpias.Tasa Abandono Global"
+            "metadata": "fact_partida.Tasa Abandono Global"
           }
         }
       ],
@@ -94,7 +94,7 @@
             }
           },
           "selector": {
-            "metadata": "partidas_limpias.Apertura Mas Jugada"
+            "metadata": "fact_partida.Apertura Mas Jugada"
           }
         }
       ],
@@ -170,7 +170,7 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "partidas_limpias"
+                "Entity": "fact_partida"
               }
             },
             "Property": "Tasa Abandono Global"

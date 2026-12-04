@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "fact_partida"
                     }
                   },
                   "Property": "Apertura Recomendada"
                 }
               },
-              "queryRef": "partidas_limpias.Apertura Recomendada",
+              "queryRef": "fact_partida.Apertura Recomendada",
               "nativeQueryRef": "Apertura Recomendada"
             }
           ]
@@ -62,7 +62,7 @@
             }
           },
           "selector": {
-            "metadata": "partidas_limpias.Apertura Recomendada"
+            "metadata": "fact_partida.Apertura Recomendada"
           }
         }
       ],
@@ -177,7 +177,7 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "partidas_limpias"
+                "Entity": "fact_partida"
               }
             },
             "Property": "Apertura Recomendada"

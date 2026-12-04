@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "fact_partida"
                     }
                   },
-                  "Property": "ECO"
+                  "Property": "codigo_eco"
                 }
               },
-              "queryRef": "partidas_limpias.ECO",
+              "queryRef": "fact_partida.codigo_eco",
               "nativeQueryRef": "ECO",
               "active": true
             },
@@ -35,13 +35,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "dim_familia"
                     }
                   },
-                  "Property": "family"
+                  "Property": "nombre_familia"
                 }
               },
-              "queryRef": "partidas_limpias.family",
+              "queryRef": "dim_familia.nombre_familia",
               "nativeQueryRef": "family",
               "active": false
             },
@@ -50,13 +50,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "dim_apertura"
                     }
                   },
-                  "Property": "Opening"
+                  "Property": "nombre_apertura"
                 }
               },
-              "queryRef": "partidas_limpias.Opening",
+              "queryRef": "dim_apertura.nombre_apertura",
               "nativeQueryRef": "Opening",
               "active": false
             }
@@ -69,13 +69,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "fact_partida"
                     }
                   },
                   "Property": "Total Partidas"
                 }
               },
-              "queryRef": "partidas_limpias.Total Partidas",
+              "queryRef": "fact_partida.Total Partidas",
               "nativeQueryRef": "Total Partidas"
             },
             {
@@ -83,13 +83,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "fact_partida"
                     }
                   },
                   "Property": "% Victorias Blancas"
                 }
               },
-              "queryRef": "partidas_limpias.% Victorias Blancas",
+              "queryRef": "fact_partida.% Victorias Blancas",
               "nativeQueryRef": "% Victorias Blancas"
             },
             {
@@ -97,13 +97,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "fact_partida"
                     }
                   },
                   "Property": "% Victorias Negras"
                 }
               },
-              "queryRef": "partidas_limpias.% Victorias Negras",
+              "queryRef": "fact_partida.% Victorias Negras",
               "nativeQueryRef": "% Victorias Negras"
             },
             {
@@ -111,13 +111,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "fact_partida"
                     }
                   },
                   "Property": "Tasa Abandono Global"
                 }
               },
-              "queryRef": "partidas_limpias.Tasa Abandono Global",
+              "queryRef": "fact_partida.Tasa Abandono Global",
               "nativeQueryRef": "Tasa Abandono Global"
             }
           ]
@@ -186,7 +186,7 @@
             }
           },
           "selector": {
-            "metadata": "partidas_limpias.% Victorias Blancas"
+            "metadata": "fact_partida.% Victorias Blancas"
           }
         },
         {
@@ -249,7 +249,7 @@
             }
           },
           "selector": {
-            "metadata": "partidas_limpias.% Victorias Negras"
+            "metadata": "fact_partida.% Victorias Negras"
           }
         }
       ]

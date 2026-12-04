@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "fact_partida"
                     }
                   },
                   "Property": "Tasa Jaque Mate"
                 }
               },
-              "queryRef": "partidas_limpias.Tasa Jaque Mate",
+              "queryRef": "fact_partida.Tasa Jaque Mate",
               "nativeQueryRef": "Tasa Jaque Mate"
             }
           ]
@@ -62,7 +62,7 @@
             }
           },
           "selector": {
-            "metadata": "partidas_limpias.Tasa Jaque Mate"
+            "metadata": "fact_partida.Tasa Jaque Mate"
           }
         }
       ],
@@ -94,7 +94,7 @@
             }
           },
           "selector": {
-            "metadata": "partidas_limpias.Apertura Mas Jugada"
+            "metadata": "fact_partida.Apertura Mas Jugada"
           }
         }
       ],
@@ -196,7 +196,7 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "partidas_limpias"
+                "Entity": "fact_partida"
               }
             },
             "Property": "Tasa Jaque Mate"

@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "fact_partida"
                     }
                   },
-                  "Property": "ended_by"
+                  "Property": "motivo_fin"
                 }
               },
-              "queryRef": "partidas_limpias.ended_by",
+              "queryRef": "fact_partida.motivo_fin",
               "nativeQueryRef": "ended_by",
               "active": true
             }
@@ -39,13 +39,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "dim_familia"
                     }
                   },
-                  "Property": "family"
+                  "Property": "nombre_familia"
                 }
               },
-              "queryRef": "partidas_limpias.family",
+              "queryRef": "dim_familia.nombre_familia",
               "nativeQueryRef": "family",
               "active": true
             }
@@ -58,13 +58,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "fact_partida"
                     }
                   },
                   "Property": "Total Partidas"
                 }
               },
-              "queryRef": "partidas_limpias.Total Partidas",
+              "queryRef": "fact_partida.Total Partidas",
               "nativeQueryRef": "Total Partidas"
             }
           ]
@@ -77,10 +77,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "partidas_limpias"
+                    "Entity": "dim_familia"
                   }
                 },
-                "Property": "family"
+                "Property": "nombre_familia"
               }
             },
             "direction": "Descending"
@@ -101,7 +101,7 @@
                         "Measure": {
                           "Expression": {
                             "SourceRef": {
-                              "Entity": "partidas_limpias"
+                              "Entity": "fact_partida"
                             }
                           },
                           "Property": "Total Partidas"
@@ -146,7 +146,7 @@
                         "Measure": {
                           "Expression": {
                             "SourceRef": {
-                              "Entity": "partidas_limpias"
+                              "Entity": "fact_partida"
                             }
                           },
                           "Property": "Total Partidas"
@@ -191,7 +191,7 @@
                 }
               }
             ],
-            "metadata": "partidas_limpias.Total Partidas"
+            "metadata": "fact_partida.Total Partidas"
           }
         }
       ]
@@ -221,10 +221,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "partidas_limpias"
+                "Entity": "dim_familia"
               }
             },
-            "Property": "family"
+            "Property": "nombre_familia"
           }
         },
         "type": "TopN",
@@ -239,8 +239,8 @@
                     "Version": 2,
                     "From": [
                       {
-                        "Name": "p",
-                        "Entity": "partidas_limpias",
+                        "Name": "f",
+                        "Entity": "dim_familia",
                         "Type": 0
                       }
                     ],
@@ -249,10 +249,10 @@
                         "Column": {
                           "Expression": {
                             "SourceRef": {
-                              "Source": "p"
+                              "Source": "f"
                             }
                           },
-                          "Property": "family"
+                          "Property": "nombre_familia"
                         },
                         "Name": "field"
                       }
@@ -266,10 +266,10 @@
                               "Column": {
                                 "Expression": {
                                   "SourceRef": {
-                                    "Source": "p"
+                                    "Source": "f"
                                   }
                                 },
-                                "Property": "family"
+                                "Property": "nombre_familia"
                               }
                             },
                             "Function": 3
@@ -284,8 +284,8 @@
               "Type": 2
             },
             {
-              "Name": "p",
-              "Entity": "partidas_limpias",
+              "Name": "f",
+              "Entity": "dim_familia",
               "Type": 0
             }
           ],
@@ -298,10 +298,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Source": "p"
+                            "Source": "f"
                           }
                         },
-                        "Property": "family"
+                        "Property": "nombre_familia"
                       }
                     }
                   ],

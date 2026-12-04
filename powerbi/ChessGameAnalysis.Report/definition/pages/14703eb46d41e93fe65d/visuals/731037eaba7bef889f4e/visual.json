@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "dim_ritmo"
                     }
                   },
-                  "Property": "tc_type"
+                  "Property": "tipo_ritmo"
                 }
               },
-              "queryRef": "partidas_limpias.tc_type",
+              "queryRef": "dim_ritmo.tipo_ritmo",
               "nativeQueryRef": "tc_type",
               "active": true
             }

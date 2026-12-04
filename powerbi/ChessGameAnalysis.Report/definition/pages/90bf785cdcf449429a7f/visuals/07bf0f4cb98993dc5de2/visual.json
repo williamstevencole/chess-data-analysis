@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "fact_partida"
                     }
                   },
-                  "Property": "elo_media"
+                  "Property": "elo_promedio"
                 }
               },
-              "queryRef": "partidas_limpias.elo_media",
+              "queryRef": "fact_partida.elo_promedio",
               "nativeQueryRef": "elo_media",
               "active": true
             }

@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "fact_partida"
                     }
                   },
                   "Property": "Probabilidad Abandono"
                 }
               },
-              "queryRef": "partidas_limpias.Probabilidad Abandono",
+              "queryRef": "fact_partida.Probabilidad Abandono",
               "nativeQueryRef": "Probabilidad Abandono"
             }
           ]
@@ -62,7 +62,7 @@
             }
           },
           "selector": {
-            "metadata": "partidas_limpias.Probabilidad Abandono"
+            "metadata": "fact_partida.Probabilidad Abandono"
           }
         }
       ]

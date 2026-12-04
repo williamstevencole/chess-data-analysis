@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "fact_partida"
                     }
                   },
                   "Property": "Tasa Derrota Tiempo"
                 }
               },
-              "queryRef": "partidas_limpias.Tasa Derrota Tiempo",
+              "queryRef": "fact_partida.Tasa Derrota Tiempo",
               "nativeQueryRef": "Tasa Derrota Tiempo"
             }
           ]
@@ -62,7 +62,7 @@
             }
           },
           "selector": {
-            "metadata": "partidas_limpias.Tasa Derrota Tiempo"
+            "metadata": "fact_partida.Tasa Derrota Tiempo"
           }
         }
       ]

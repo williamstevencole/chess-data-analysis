@@ -1,0 +1,27 @@
+table dim_ritmo
+	lineageTag: b4a8659d-5175-4617-95ad-324c1199c682
+
+	column ritmo_id
+		dataType: int64
+		lineageTag: d5cdd017-672e-4d80-9cd9-25399ce4cacc
+		summarizeBy: none
+		sourceColumn: ritmo_id
+
+	column tipo_ritmo
+		dataType: string
+		lineageTag: f7d4f58c-10c0-4da1-89fa-b0a8044b240d
+		summarizeBy: none
+		sourceColumn: tipo_ritmo
+
+	partition dim_ritmo = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:/Users/William/Documents/Visualizacion/chess-data-analysis/datasets/dim_ritmo.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

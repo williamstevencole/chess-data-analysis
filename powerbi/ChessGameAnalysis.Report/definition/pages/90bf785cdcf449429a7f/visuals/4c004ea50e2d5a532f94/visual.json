@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "fact_partida"
                     }
                   },
                   "Property": "Fase Turnos"
                 }
               },
-              "queryRef": "partidas_limpias.Fase Turnos",
+              "queryRef": "fact_partida.Fase Turnos",
               "nativeQueryRef": "Fase Turnos",
               "active": true
             }
@@ -39,13 +39,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "fact_partida"
                     }
                   },
-                  "Property": "ended_by"
+                  "Property": "motivo_fin"
                 }
               },
-              "queryRef": "partidas_limpias.ended_by",
+              "queryRef": "fact_partida.motivo_fin",
               "nativeQueryRef": "ended_by"
             }
           ]
@@ -57,13 +57,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "fact_partida"
                     }
                   },
                   "Property": "% Desenlace Fase"
                 }
               },
-              "queryRef": "partidas_limpias.% Desenlace Fase",
+              "queryRef": "fact_partida.% Desenlace Fase",
               "nativeQueryRef": "% Desenlace Fase"
             }
           ]
@@ -96,10 +96,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "partidas_limpias"
+                            "Entity": "fact_partida"
                           }
                         },
-                        "Property": "ended_by"
+                        "Property": "motivo_fin"
                       }
                     },
                     "Right": {
@@ -137,10 +137,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "partidas_limpias"
+                            "Entity": "fact_partida"
                           }
                         },
-                        "Property": "ended_by"
+                        "Property": "motivo_fin"
                       }
                     },
                     "Right": {
@@ -178,10 +178,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "partidas_limpias"
+                            "Entity": "fact_partida"
                           }
                         },
-                        "Property": "ended_by"
+                        "Property": "motivo_fin"
                       }
                     },
                     "Right": {
@@ -219,10 +219,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "partidas_limpias"
+                            "Entity": "fact_partida"
                           }
                         },
-                        "Property": "ended_by"
+                        "Property": "motivo_fin"
                       }
                     },
                     "Right": {

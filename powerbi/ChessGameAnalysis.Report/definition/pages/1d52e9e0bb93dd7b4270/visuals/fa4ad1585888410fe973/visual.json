@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "fact_partida"
                     }
                   },
                   "Property": "Color Ganador"
                 }
               },
-              "queryRef": "partidas_limpias.Color Ganador",
+              "queryRef": "fact_partida.Color Ganador",
               "nativeQueryRef": "Color Ganador",
               "active": true
             }

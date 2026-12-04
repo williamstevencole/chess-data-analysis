@@ -1,5 +1,24 @@
-relationship 7ae5ba39-f648-4d3a-bf96-5be401b4d007
-	joinOnDateBehavior: datePartOnly
-	fromColumn: partidas_limpias.UTCDate
-	toColumn: LocalDateTable_e065ea14-382e-47d2-b42f-fde1f4c1c823.Date
+relationship febea5ae-6273-419d-8f44-4dbbe6ac1dbf
+	fromColumn: fact_partida.fecha_id
+	toColumn: dim_tiempo.fecha_id
+
+relationship 77e68770-25b5-4e97-9003-5c4c30d27eed
+	fromColumn: fact_partida.apertura_id
+	toColumn: dim_apertura.apertura_id
+
+relationship cf62e9a9-ced3-42c6-8707-0ea7115bc0c2
+	fromColumn: fact_partida.familia_id
+	toColumn: dim_familia.familia_id
+
+relationship 81ca71a2-9082-403c-bab1-647639976cae
+	fromColumn: fact_partida.ritmo_id
+	toColumn: dim_ritmo.ritmo_id
+
+relationship 6d47b05a-b5c6-43ec-a760-605f66855bcd
+	fromColumn: fact_participacion.partida_id
+	toColumn: fact_partida.partida_id
+
+relationship 6e69738f-880f-4a09-9e41-8135153098d4
+	fromColumn: fact_participacion.jugador_id
+	toColumn: dim_jugador.jugador_id
 

@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "dim_apertura"
                     }
                   },
-                  "Property": "Opening"
+                  "Property": "nombre_apertura"
                 }
               },
-              "queryRef": "partidas_limpias.Opening",
+              "queryRef": "dim_apertura.nombre_apertura",
               "nativeQueryRef": "Opening"
             },
             {
@@ -34,13 +34,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "fact_partida"
                     }
                   },
-                  "Property": "ECO"
+                  "Property": "codigo_eco"
                 }
               },
-              "queryRef": "partidas_limpias.ECO",
+              "queryRef": "fact_partida.codigo_eco",
               "nativeQueryRef": "ECO"
             },
             {
@@ -48,13 +48,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "fact_partida"
                     }
                   },
                   "Property": "% Victorias Negras"
                 }
               },
-              "queryRef": "partidas_limpias.% Victorias Negras",
+              "queryRef": "fact_partida.% Victorias Negras",
               "nativeQueryRef": "% Victorias Negras"
             }
           ]
@@ -67,7 +67,7 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "partidas_limpias"
+                    "Entity": "fact_partida"
                   }
                 },
                 "Property": "% Victorias Negras"
@@ -140,7 +140,7 @@
             }
           },
           "selector": {
-            "metadata": "partidas_limpias.% Victorias Negras"
+            "metadata": "fact_partida.% Victorias Negras"
           }
         }
       ]
@@ -170,10 +170,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "partidas_limpias"
+                "Entity": "dim_familia"
               }
             },
-            "Property": "family"
+            "Property": "nombre_familia"
           }
         },
         "type": "TopN",
@@ -188,8 +188,8 @@
                     "Version": 2,
                     "From": [
                       {
-                        "Name": "p",
-                        "Entity": "partidas_limpias",
+                        "Name": "f",
+                        "Entity": "dim_familia",
                         "Type": 0
                       }
                     ],
@@ -198,10 +198,10 @@
                         "Column": {
                           "Expression": {
                             "SourceRef": {
-                              "Source": "p"
+                              "Source": "f"
                             }
                           },
-                          "Property": "family"
+                          "Property": "nombre_familia"
                         },
                         "Name": "field"
                       }
@@ -215,10 +215,10 @@
                               "Column": {
                                 "Expression": {
                                   "SourceRef": {
-                                    "Source": "p"
+                                    "Source": "f"
                                   }
                                 },
-                                "Property": "family"
+                                "Property": "nombre_familia"
                               }
                             },
                             "Function": 3
@@ -233,8 +233,8 @@
               "Type": 2
             },
             {
-              "Name": "p",
-              "Entity": "partidas_limpias",
+              "Name": "f",
+              "Entity": "dim_familia",
               "Type": 0
             }
           ],
@@ -247,10 +247,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Source": "p"
+                            "Source": "f"
                           }
                         },
-                        "Property": "family"
+                        "Property": "nombre_familia"
                       }
                     }
                   ],

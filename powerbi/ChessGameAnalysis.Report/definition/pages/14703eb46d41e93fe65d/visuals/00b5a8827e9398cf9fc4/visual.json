@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "fact_partida"
                     }
                   },
                   "Property": "% Victorias Negras"
                 }
               },
-              "queryRef": "partidas_limpias.% Victorias Negras",
+              "queryRef": "fact_partida.% Victorias Negras",
               "nativeQueryRef": "% Victorias Negras"
             }
           ]
@@ -62,7 +62,7 @@
             }
           },
           "selector": {
-            "metadata": "partidas_limpias.% Victorias Negras"
+            "metadata": "fact_partida.% Victorias Negras"
           }
         }
       ],
@@ -96,7 +96,7 @@
             }
           },
           "selector": {
-            "metadata": "partidas_limpias.% Victorias Negras"
+            "metadata": "fact_partida.% Victorias Negras"
           }
         }
       ],
@@ -159,7 +159,7 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "partidas_limpias"
+                "Entity": "fact_partida"
               }
             },
             "Property": "% Victorias Negras"

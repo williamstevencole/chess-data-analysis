@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "fact_partida"
                     }
                   },
                   "Property": "turnos"
                 }
               },
-              "queryRef": "partidas_limpias.turnos",
+              "queryRef": "fact_partida.turnos",
               "nativeQueryRef": "turnos",
               "active": true
             }

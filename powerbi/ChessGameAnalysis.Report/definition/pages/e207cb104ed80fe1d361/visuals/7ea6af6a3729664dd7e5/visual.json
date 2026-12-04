@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "fact_partida"
                     }
                   },
                   "Property": "Ritmo Recomendado"
                 }
               },
-              "queryRef": "partidas_limpias.Ritmo Recomendado",
+              "queryRef": "fact_partida.Ritmo Recomendado",
               "nativeQueryRef": "Ritmo Recomendado"
             }
           ]
@@ -62,7 +62,7 @@
             }
           },
           "selector": {
-            "metadata": "partidas_limpias.Ritmo Recomendado"
+            "metadata": "fact_partida.Ritmo Recomendado"
           }
         }
       ],
@@ -148,7 +148,7 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "partidas_limpias"
+                "Entity": "fact_partida"
               }
             },
             "Property": "Ritmo Recomendado"

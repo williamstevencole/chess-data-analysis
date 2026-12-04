@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "fact_partida"
                     }
                   },
-                  "Property": "elo_band"
+                  "Property": "banda_elo"
                 }
               },
-              "queryRef": "partidas_limpias.elo_band",
+              "queryRef": "fact_partida.banda_elo",
               "nativeQueryRef": "elo_band",
               "active": true
             }

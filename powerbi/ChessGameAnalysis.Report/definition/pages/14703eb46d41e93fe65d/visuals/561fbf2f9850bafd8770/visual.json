@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "fact_partida"
                     }
                   },
-                  "Property": "hora"
+                  "Property": "hora_utc"
                 }
               },
-              "queryRef": "partidas_limpias.hora",
+              "queryRef": "fact_partida.hora_utc",
               "nativeQueryRef": "hora",
               "active": true
             }
@@ -39,13 +39,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "dim_tiempo"
                     }
                   },
                   "Property": "dia_semana"
                 }
               },
-              "queryRef": "partidas_limpias.dia_semana",
+              "queryRef": "dim_tiempo.dia_semana",
               "nativeQueryRef": "dia_semana",
               "active": true
             }
@@ -58,13 +58,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "fact_partida"
                     }
                   },
                   "Property": "Total Partidas"
                 }
               },
-              "queryRef": "partidas_limpias.Total Partidas",
+              "queryRef": "fact_partida.Total Partidas",
               "nativeQueryRef": "Total Partidas"
             }
           ]
@@ -77,7 +77,7 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "partidas_limpias"
+                    "Entity": "dim_tiempo"
                   }
                 },
                 "Property": "dia_semana"
@@ -121,7 +121,7 @@
                         "Measure": {
                           "Expression": {
                             "SourceRef": {
-                              "Entity": "partidas_limpias"
+                              "Entity": "fact_partida"
                             }
                           },
                           "Property": "Total Partidas"
@@ -166,7 +166,7 @@
                         "Measure": {
                           "Expression": {
                             "SourceRef": {
-                              "Entity": "partidas_limpias"
+                              "Entity": "fact_partida"
                             }
                           },
                           "Property": "Total Partidas"
@@ -211,7 +211,7 @@
                 }
               }
             ],
-            "metadata": "partidas_limpias.Total Partidas"
+            "metadata": "fact_partida.Total Partidas"
           }
         }
       ]

@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "fact_partida"
                     }
                   },
                   "Property": "Apertura Mas Jugada"
                 }
               },
-              "queryRef": "partidas_limpias.Apertura Mas Jugada",
+              "queryRef": "fact_partida.Apertura Mas Jugada",
               "nativeQueryRef": "Apertura Mas Jugada"
             }
           ]
@@ -62,7 +62,7 @@
             }
           },
           "selector": {
-            "metadata": "partidas_limpias.Apertura Mas Jugada"
+            "metadata": "fact_partida.Apertura Mas Jugada"
           }
         }
       ],
@@ -94,7 +94,7 @@
             }
           },
           "selector": {
-            "metadata": "partidas_limpias.Apertura Mas Jugada"
+            "metadata": "fact_partida.Apertura Mas Jugada"
           }
         }
       ],
@@ -170,7 +170,7 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "partidas_limpias"
+                "Entity": "fact_partida"
               }
             },
             "Property": "Apertura Mas Jugada"

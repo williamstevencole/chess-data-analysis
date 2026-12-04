@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "fact_partida"
                     }
                   },
                   "Property": "Turno Critico Colapso"
                 }
               },
-              "queryRef": "partidas_limpias.Turno Critico Colapso",
+              "queryRef": "fact_partida.Turno Critico Colapso",
               "nativeQueryRef": "Turno Critico Colapso"
             }
           ]
@@ -80,7 +80,7 @@
             }
           },
           "selector": {
-            "metadata": "partidas_limpias.Turno Critico Colapso"
+            "metadata": "fact_partida.Turno Critico Colapso"
           }
         }
       ],
@@ -179,7 +179,7 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "partidas_limpias"
+                "Entity": "fact_partida"
               }
             },
             "Property": "Turno Critico Colapso"

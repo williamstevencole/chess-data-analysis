@@ -9,13 +9,17 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["partidas_limpias"]
+annotation PBI_QueryOrder = ["dim_tiempo", "dim_apertura", "dim_familia", "dim_ritmo", "dim_jugador", "fact_partida", "fact_participacion"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
-ref table partidas_limpias
-ref table DateTableTemplate_f2f6e7bb-fc80-4f11-94b0-3dbebc8869c4
-ref table LocalDateTable_e065ea14-382e-47d2-b42f-fde1f4c1c823
+ref table dim_tiempo
+ref table dim_apertura
+ref table dim_familia
+ref table dim_ritmo
+ref table dim_jugador
+ref table fact_partida
+ref table fact_participacion
 
 ref cultureInfo en-US
 

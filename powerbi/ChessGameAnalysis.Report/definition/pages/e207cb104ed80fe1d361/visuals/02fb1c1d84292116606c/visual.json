@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "fact_partida"
                     }
                   },
                   "Property": "Estructura Recomendada"
                 }
               },
-              "queryRef": "partidas_limpias.Estructura Recomendada",
+              "queryRef": "fact_partida.Estructura Recomendada",
               "nativeQueryRef": "Estructura Recomendada"
             }
           ]
@@ -62,7 +62,7 @@
             }
           },
           "selector": {
-            "metadata": "partidas_limpias.Estructura Recomendada"
+            "metadata": "fact_partida.Estructura Recomendada"
           }
         }
       ],
@@ -78,7 +78,7 @@
             }
           },
           "selector": {
-            "metadata": "partidas_limpias.Estructura Recomendada"
+            "metadata": "fact_partida.Estructura Recomendada"
           }
         },
         {

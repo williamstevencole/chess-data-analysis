@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "dim_ritmo"
                     }
                   },
-                  "Property": "tc_type"
+                  "Property": "tipo_ritmo"
                 }
               },
-              "queryRef": "partidas_limpias.tc_type",
+              "queryRef": "dim_ritmo.tipo_ritmo",
               "nativeQueryRef": "tc_type",
               "active": true
             }
@@ -39,13 +39,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "fact_partida"
                     }
                   },
                   "Property": "Total Partidas"
                 }
               },
-              "queryRef": "partidas_limpias.Total Partidas",
+              "queryRef": "fact_partida.Total Partidas",
               "nativeQueryRef": "Total Partidas"
             }
           ]
@@ -58,7 +58,7 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "partidas_limpias"
+                    "Entity": "fact_partida"
                   }
                 },
                 "Property": "Total Partidas"
@@ -113,10 +113,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "partidas_limpias"
+                            "Entity": "dim_ritmo"
                           }
                         },
-                        "Property": "tc_type"
+                        "Property": "tipo_ritmo"
                       }
                     },
                     "Right": {
@@ -154,10 +154,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "partidas_limpias"
+                            "Entity": "dim_ritmo"
                           }
                         },
-                        "Property": "tc_type"
+                        "Property": "tipo_ritmo"
                       }
                     },
                     "Right": {
@@ -195,10 +195,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "partidas_limpias"
+                            "Entity": "dim_ritmo"
                           }
                         },
-                        "Property": "tc_type"
+                        "Property": "tipo_ritmo"
                       }
                     },
                     "Right": {
@@ -236,10 +236,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "partidas_limpias"
+                            "Entity": "dim_ritmo"
                           }
                         },
-                        "Property": "tc_type"
+                        "Property": "tipo_ritmo"
                       }
                     },
                     "Right": {
@@ -277,10 +277,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "partidas_limpias"
+                            "Entity": "dim_ritmo"
                           }
                         },
-                        "Property": "tc_type"
+                        "Property": "tipo_ritmo"
                       }
                     },
                     "Right": {
@@ -334,10 +334,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "partidas_limpias"
+                "Entity": "dim_ritmo"
               }
             },
-            "Property": "tc_type"
+            "Property": "tipo_ritmo"
           }
         },
         "type": "Categorical"
@@ -348,7 +348,7 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "partidas_limpias"
+                "Entity": "fact_partida"
               }
             },
             "Property": "Total Partidas"

@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "fact_partida"
                     }
                   },
                   "Property": "Tasa Abandono Temprano"
                 }
               },
-              "queryRef": "partidas_limpias.Tasa Abandono Temprano",
+              "queryRef": "fact_partida.Tasa Abandono Temprano",
               "nativeQueryRef": "Tasa Abandono Temprano"
             }
           ]
@@ -78,7 +78,7 @@
             }
           },
           "selector": {
-            "metadata": "partidas_limpias.Apertura Mas Jugada"
+            "metadata": "fact_partida.Apertura Mas Jugada"
           }
         }
       ],
@@ -183,7 +183,7 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "partidas_limpias"
+                "Entity": "fact_partida"
               }
             },
             "Property": "Tasa Abandono Temprano"

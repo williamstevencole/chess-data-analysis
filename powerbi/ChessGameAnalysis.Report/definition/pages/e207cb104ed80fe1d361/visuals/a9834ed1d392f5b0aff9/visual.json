@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "fact_partida"
                     }
                   },
                   "Property": "Reduccion Estimada Abandono"
                 }
               },
-              "queryRef": "partidas_limpias.Reduccion Estimada Abandono",
+              "queryRef": "fact_partida.Reduccion Estimada Abandono",
               "nativeQueryRef": "Reduccion Estimada Abandono"
             }
           ]

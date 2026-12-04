@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "fact_partida"
                     }
                   },
                   "Property": "Total Partidas"
                 }
               },
-              "queryRef": "partidas_limpias.Total Partidas",
+              "queryRef": "fact_partida.Total Partidas",
               "nativeQueryRef": "Total Partidas"
             }
           ]
@@ -62,7 +62,7 @@
             }
           },
           "selector": {
-            "metadata": "partidas_limpias.Total Partidas"
+            "metadata": "fact_partida.Total Partidas"
           }
         }
       ],
@@ -96,7 +96,7 @@
             }
           },
           "selector": {
-            "metadata": "partidas_limpias.Total Partidas"
+            "metadata": "fact_partida.Total Partidas"
           }
         }
       ],

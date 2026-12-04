@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "partidas_limpias"
+                      "Entity": "fact_partida"
                     }
                   },
                   "Property": "Tasa Abandono Global"
                 }
               },
-              "queryRef": "partidas_limpias.Tasa Abandono Global",
+              "queryRef": "fact_partida.Tasa Abandono Global",
               "nativeQueryRef": "Tasa Abandono Global"
             }
           ]
@@ -158,7 +158,7 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "partidas_limpias"
+                "Entity": "fact_partida"
               }
             },
             "Property": "Tasa Abandono Global"
