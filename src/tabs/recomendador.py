@@ -18,9 +18,9 @@ def _ranking(df) -> None:
         return
     filas = "".join(
         f'<div class="rank-row"><span class="rank-name">{i}. {html.escape(f.apertura)} '
-        f'({html.escape(f.eco)})</span>'
-        f'<span class="rank-pct">{f.win_pct:.1f}% victorias</span>'
-        f'<span class="rank-bar"><span style="width:{f.win_pct:.1f}%"></span></span></div>'
+        f'({html.escape(f.codigo_eco)})</span>'
+        f'<span class="rank-pct">{f.pct_victorias:.1f}% victorias</span>'
+        f'<span class="rank-bar"><span style="width:{f.pct_victorias:.1f}%"></span></span></div>'
         for i, f in enumerate(df.itertuples(), start=1)
     )
     st.markdown(f'<div class="rank">{filas}</div>', unsafe_allow_html=True)
@@ -29,17 +29,17 @@ def _ranking(df) -> None:
 def render(filters: Filters) -> None:
     data = panel.recomendador(filters)
     kpis = data["kpis"]
-    if kpis["total_loss_pct"] is None:
+    if kpis["pct_derrota_total"] is None:
         st.warning("No hay partidas con estos filtros. Prueba a ampliarlos.")
         return
 
-    reduccion = kpis["reduction"]
-    ritmo = kpis["tc_type"]
+    reduccion = kpis["reduccion"]
+    ritmo = kpis["tipo_ritmo"]
     kpi.row([
-        ("Estructura Recomendada", kpis["eco_group"] or "—", config.COLORS["accent"],
+        ("Estructura Recomendada", kpis["grupo_eco"] or "—", config.COLORS["accent"],
          "Menor tasa de derrota"),
         ("Ritmo Recomendado", config.TC_SHORT.get(ritmo, "—"), config.COLORS["orange"]),
-        ("Apertura Recomendada", kpis["opening"] or "—", config.COLORS["orange"],
+        ("Apertura Recomendada", kpis["apertura"] or "—", config.COLORS["orange"],
          f"Jugando con {filters.side}"),
         ("Reducción de Derrotas",
          "—" if reduccion is None else f"{reduccion:.1f} pts",

@@ -17,17 +17,17 @@ def _pct(v: float | None) -> str:
 def render(filters: Filters) -> None:
     data = panel.aperturas(filters)
     kpis = data["kpis"]
-    if kpis["top_family"] is None:
+    if kpis["familia_top"] is None:
         st.warning("No hay partidas con estos filtros. Prueba a ampliarlos.")
         return
 
     kpi.row([
-        ("Apertura Más Jugada", kpis["top_family"], config.COLORS["orange"],
-         f"{_pct(kpis['top_family_pct'])} del total"),
-        ("Tasa de Abandono Global", _pct(kpis["abandon_pct"]), config.COLORS["warning"]),
-        ("Tasa de Abandono Temprano", _pct(kpis["early_abandon_pct"]),
+        ("Apertura Más Jugada", kpis["familia_top"], config.COLORS["orange"],
+         f"{_pct(kpis['pct_familia_top'])} del total"),
+        ("Tasa de Abandono Global", _pct(kpis["pct_abandono"]), config.COLORS["warning"]),
+        ("Tasa de Abandono Temprano", _pct(kpis["pct_abandono_temprano"]),
          config.COLORS["warning"]),
-        ("Tasa de Jaque Mate", _pct(kpis["mate_pct"]), config.COLORS["accent"]),
+        ("Tasa de Jaque Mate", _pct(kpis["pct_jaque_mate"]), config.COLORS["accent"]),
     ])
 
     if data["top"].empty or data["profile"].empty:

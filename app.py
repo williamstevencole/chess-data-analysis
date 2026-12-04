@@ -28,7 +28,7 @@ def main() -> None:
 
     if not loader.parquet_exists():
         st.error(
-            "Falta el cache de datos. Ejecuta `python scripts/build_cache.py` "
+            "Falta el cache de datos. Ejecuta `make data` "
             "antes de abrir el dashboard."
         )
         return

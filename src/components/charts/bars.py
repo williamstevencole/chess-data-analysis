@@ -4,17 +4,17 @@ from src import config
 from utils.aperturas import ECO_GROUPS
 
 SERIES = (
-    ("white_pct", "Victorias Blancas (1-0)", config.COLORS["info"]),
-    ("black_pct", "Victorias Negras (0-1)", config.COLORS["black"]),
-    ("draw_pct", "Tablas (1/2-1/2)", config.COLORS["draw"]),
+    ("pct_victorias_blancas", "Victorias Blancas (1-0)", config.COLORS["info"]),
+    ("pct_victorias_negras", "Victorias Negras (0-1)", config.COLORS["black"]),
+    ("pct_tablas", "Tablas (1/2-1/2)", config.COLORS["draw"]),
 )
 
 
 def _series(color: str):
     if color == "blancas":
-        return tuple(s for s in SERIES if s[0] == "white_pct")
+        return tuple(s for s in SERIES if s[0] == "pct_victorias_blancas")
     if color == "negras":
-        return tuple(s for s in SERIES if s[0] == "black_pct")
+        return tuple(s for s in SERIES if s[0] == "pct_victorias_negras")
     return SERIES
 
 
@@ -35,7 +35,7 @@ def stacked_results(df, color: str = "todos", max_filas: int = 8) -> go.Figure:
     if "partidas" in df:
         df = df.nlargest(max_filas, "partidas").sort_values("partidas")
     etiquetas = [f"{config.TC_SHORT.get(tc, tc)} · {config.ELO_SHORT.get(b, b)}"
-                 for tc, b in zip(df["tc_type"], df["elo_band"])]
+                 for tc, b in zip(df["tipo_ritmo"], df["banda_elo"])]
     fig = go.Figure()
     for col, nombre, color_serie in _series(color):
         if col not in df:
@@ -62,17 +62,17 @@ def stacked_results(df, color: str = "todos", max_filas: int = 8) -> go.Figure:
 def loss_by_eco(df) -> go.Figure:
     fig = go.Figure()
     for tc in config.TC_ORDER:
-        parte = df[df["tc_type"] == tc]
+        parte = df[df["tipo_ritmo"] == tc]
         if parte.empty:
             continue
         fig.add_trace(go.Bar(
-            x=parte["eco_group"], y=parte["loss_pct"], name=config.TC_SHORT[tc],
+            x=parte["grupo_eco"], y=parte["pct_derrota"], name=config.TC_SHORT[tc],
             marker_color=config.TC_COLORS[tc],
-            text=[f"{v:.1f}%" for v in parte["loss_pct"]], textposition="outside",
+            text=[f"{v:.1f}%" for v in parte["pct_derrota"]], textposition="outside",
             cliponaxis=False,
             hovertemplate="%{x}<br>%{y:.1f}%<extra>%{fullData.name}</extra>",
         ))
-    techo = float(df["loss_pct"].max()) * 1.18 if len(df) else 100
+    techo = float(df["pct_derrota"].max()) * 1.18 if len(df) else 100
     fig.update_layout(
         barmode="group",
         bargap=0.3,
@@ -86,17 +86,17 @@ def loss_by_eco(df) -> go.Figure:
 
 
 def horizontal_winrates(df, color: str = "todos") -> go.Figure:
-    ordenado = df.sort_values("white_pct")
+    ordenado = df.sort_values("pct_victorias_blancas")
     visibles = _series_h(color)
     fig = go.Figure()
     for clave, col, nombre, tono in (
-        ("black", "black_pct", "Victorias negras", config.COLORS["black"]),
-        ("white", "white_pct", "Victorias blancas", config.COLORS["info"]),
+        ("black", "pct_victorias_negras", "Victorias negras", config.COLORS["black"]),
+        ("white", "pct_victorias_blancas", "Victorias blancas", config.COLORS["info"]),
     ):
         if clave not in visibles:
             continue
         fig.add_trace(go.Bar(
-            x=ordenado[col], y=ordenado["family"], orientation="h",
+            x=ordenado[col], y=ordenado["familia"], orientation="h",
             name=nombre, marker_color=tono,
             text=[f"{v:.1f}%" for v in ordenado[col]]
             if clave == visibles[0] else None,
@@ -110,7 +110,7 @@ def horizontal_winrates(df, color: str = "todos") -> go.Figure:
         uniformtext=dict(minsize=11, mode="show"),
         bargroupgap=0,
         showlegend=False,
-        xaxis=dict(visible=False, range=[0, max(df[["white_pct", "black_pct"]]
+        xaxis=dict(visible=False, range=[0, max(df[["pct_victorias_blancas", "pct_victorias_negras"]]
                                                 .max().max() * 1.18, 1)]),
         margin=dict(l=10, r=10, t=8, b=8),
     )
@@ -122,20 +122,20 @@ def abandon_by_family(df, max_familias: int = 10) -> go.Figure:
     if df.empty:
         return go.Figure()
 
-    df = df.nlargest(max_familias, "partidas").sort_values("abandon_pct")
-    mediana = df["abandon_pct"].median()
+    df = df.nlargest(max_familias, "partidas").sort_values("pct_abandono")
+    mediana = df["pct_abandono"].median()
     fig = go.Figure(go.Bar(
-        x=df["abandon_pct"],
-        y=df["family"],
+        x=df["pct_abandono"],
+        y=df["familia"],
         orientation="h",
         marker_color=[config.COLORS["warning"] if v >= mediana
-                      else config.COLORS["accent"] for v in df["abandon_pct"]],
-        text=[f"{v:.1f}%" for v in df["abandon_pct"]],
+                      else config.COLORS["accent"] for v in df["pct_abandono"]],
+        text=[f"{v:.1f}%" for v in df["pct_abandono"]],
         textposition="outside",
         cliponaxis=False,
         constraintext="none",
         textfont=dict(size=11, color=config.COLORS["tick"]),
-        customdata=df[["avg_turns", "partidas"]],
+        customdata=df[["promedio_turnos", "partidas"]],
         hovertemplate=("%{y}<br>Abandono: %{x:.1f}%"
                        "<br>Turnos medios: %{customdata[0]:.1f}"
                        "<br>Partidas: %{customdata[1]:,}<extra></extra>"),
@@ -144,7 +144,7 @@ def abandon_by_family(df, max_familias: int = 10) -> go.Figure:
         bargap=0.25,
         uniformtext=dict(minsize=11, mode="show"),
         showlegend=False,
-        xaxis=dict(visible=False, range=[0, max(df["abandon_pct"].max() * 1.18, 1)]),
+        xaxis=dict(visible=False, range=[0, max(df["pct_abandono"].max() * 1.18, 1)]),
         margin=dict(l=10, r=10, t=8, b=8),
     )
     fig.update_yaxes(automargin=True)

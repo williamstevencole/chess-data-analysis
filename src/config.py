@@ -2,7 +2,6 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
 
-DATA_CSV = RAIZ / "datasets/games/csv/muestra_1M_enriquecido.csv"
 DATA_PARQUET = RAIZ / "datasets/games/cache/games.parquet"
 
 TC_ORDER = ("bullet", "blitz", "rapid", "classical", "otro")
