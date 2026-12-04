@@ -2,7 +2,16 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
 
-DATA_PARQUET = RAIZ / "datasets/games/cache/games.parquet"
+POWERBI_DIR = RAIZ / "datasets/games/powerbi"
+MODEL_TABLES = (
+    "dim_jugador",
+    "dim_apertura",
+    "dim_familia",
+    "dim_tiempo",
+    "dim_ritmo",
+    "fact_partida",
+    "fact_participacion",
+)
 
 TC_ORDER = ("bullet", "blitz", "rapid", "classical", "otro")
 ELO_ORDER = (

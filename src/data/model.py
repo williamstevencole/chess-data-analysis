@@ -2,7 +2,8 @@
 
 Genera dimensiones y tablas de hechos a partir del dataset de análisis y del
 CSV original del PGN (que es el que todavía conserva los nombres de usuario).
-También deja una vista plana en Parquet para el dashboard de Streamlit.
+Genera dimensiones y tablas de hechos a partir del dataset de análisis. Streamlit
+y Power BI leen directamente esas tablas; ya no se exporta una vista plana.
 
 Los archivos finales usan nombres en español, en minúsculas y con guiones
 bajos. Las claves de las dimensiones conservan el sufijo ``_id``.
@@ -42,7 +43,7 @@ def _registrar_dimensiones(
     ).df()
     familias.insert(0, "familia_id", range(1, len(familias) + 1))
     familias["lado_apertura"] = familias["nombre_familia"].map(opening_side)
-    con.register("dim_familia_df", familias)
+    con.register("dim_familia", familias)
 
     aperturas = con.execute(
         """
@@ -58,14 +59,14 @@ def _registrar_dimensiones(
         how="left",
     )
     aperturas.insert(0, "apertura_id", range(1, len(aperturas) + 1))
-    con.register("dim_apertura_df", aperturas)
+    con.register("dim_apertura", aperturas)
 
     ritmos = con.execute(
         "select distinct tc_type as tipo_ritmo "
         "from base where tc_type is not null order by 1"
     ).df()
     ritmos.insert(0, "ritmo_id", range(1, len(ritmos) + 1))
-    con.register("dim_ritmo_df", ritmos)
+    con.register("dim_ritmo", ritmos)
 
     fechas = con.execute(
         f"select distinct cast({fecha_col} as date) as fecha from base order by 1"
@@ -78,7 +79,7 @@ def _registrar_dimensiones(
     fechas["dia_semana"] = fechas["numero_dia_semana"].map(DIAS)
     fechas["es_fin_semana"] = (fechas["numero_dia_semana"] >= 5).astype(int)
     fechas["fecha"] = fechas["fecha"].dt.strftime("%Y-%m-%d")
-    con.register("dim_tiempo_df", fechas)
+    con.register("dim_tiempo", fechas)
 
 
 def _copiar_parquet(
@@ -96,10 +97,9 @@ def _copiar_parquet(
 def build_powerbi_model(
     analisis: pd.DataFrame,
     powerbi_dir: str | Path,
-    dashboard_parquet: str | Path,
     raw_path: str | Path | None = None,
 ) -> dict:
-    """Construye el modelo en estrella y la vista plana del dashboard.
+    """Construye y exporta las dimensiones y tablas de hechos.
 
     ``analisis`` debe ser el DataFrame limpio del notebook. Si ya trae las
     columnas ``White`` y ``Black``, se usan directamente. Si no, hay que
@@ -250,10 +250,10 @@ def build_powerbi_model(
             b.elo_media as elo_promedio,
             b.elo_band as banda_elo
         from base b
-        join dim_tiempo_df t on cast(b.{fecha_col} as date) = cast(t.fecha as date)
-        join dim_apertura_df ap on trim(b.Opening) = ap.nombre_apertura
-        join dim_familia_df fa on b.family = fa.nombre_familia
-        join dim_ritmo_df ri on b.tc_type = ri.tipo_ritmo
+        join dim_tiempo t on cast(b.{fecha_col} as date) = cast(t.fecha as date)
+        join dim_apertura ap on trim(b.Opening) = ap.nombre_apertura
+        join dim_familia fa on b.family = fa.nombre_familia
+        join dim_ritmo ri on b.tc_type = ri.tipo_ritmo
         """
     )
 
@@ -289,90 +289,24 @@ def build_powerbi_model(
         """
     )
 
-    # Vista plana para Streamlit: nombres descriptivos y sin claves internas.
-    con.execute(
-        """
-        create or replace view dashboard as
-        select
-            f.partida_id,
-            t.fecha,
-            f.hora_utc,
-            f.resultado,
-            p.elo_blancas,
-            p.elo_negras,
-            f.codigo_eco,
-            ap.nombre_apertura as apertura,
-            fa.nombre_familia as familia,
-            ri.tipo_ritmo,
-            f.motivo_fin,
-            f.turnos,
-            f.elo_promedio,
-            f.banda_elo,
-            t.numero_dia_semana,
-            t.dia_semana,
-            t.es_fin_semana,
-            f.grupo_eco,
-            fa.lado_apertura,
-            case
-                when f.resultado = '1/2-1/2' then 'Tablas'
-                when f.resultado not in ('1-0', '0-1')
-                     or f.motivo_fin not in ('jaque mate', 'abandono', 'tiempo')
-                    then 'Otro'
-                when f.motivo_fin = 'jaque mate' and f.resultado = '1-0' then 'Das mate'
-                when f.motivo_fin = 'jaque mate' and f.resultado = '0-1' then 'Recibes mate'
-                when f.motivo_fin = 'abandono' and f.resultado = '1-0' then 'Rival abandona'
-                when f.motivo_fin = 'abandono' and f.resultado = '0-1' then 'Abandonas'
-                when f.motivo_fin = 'tiempo' and f.resultado = '1-0' then 'Ganas por tiempo'
-                when f.motivo_fin = 'tiempo' and f.resultado = '0-1' then 'Pierdes por tiempo'
-                else 'Otro'
-            end as desenlace_blancas,
-            case
-                when f.resultado = '1/2-1/2' then 'Tablas'
-                when f.resultado not in ('1-0', '0-1')
-                     or f.motivo_fin not in ('jaque mate', 'abandono', 'tiempo')
-                    then 'Otro'
-                when f.motivo_fin = 'jaque mate' and f.resultado = '0-1' then 'Das mate'
-                when f.motivo_fin = 'jaque mate' and f.resultado = '1-0' then 'Recibes mate'
-                when f.motivo_fin = 'abandono' and f.resultado = '0-1' then 'Rival abandona'
-                when f.motivo_fin = 'abandono' and f.resultado = '1-0' then 'Abandonas'
-                when f.motivo_fin = 'tiempo' and f.resultado = '0-1' then 'Ganas por tiempo'
-                when f.motivo_fin = 'tiempo' and f.resultado = '1-0' then 'Pierdes por tiempo'
-                else 'Otro'
-            end as desenlace_negras
-        from fact_partida f
-        join dim_tiempo_df t on f.fecha_id = t.fecha_id
-        join dim_apertura_df ap on f.apertura_id = ap.apertura_id
-        join dim_familia_df fa on f.familia_id = fa.familia_id
-        join dim_ritmo_df ri on f.ritmo_id = ri.ritmo_id
-        left join (
-            select
-                partida_id,
-                max(case when color = 'blancas' then elo end) as elo_blancas,
-                max(case when color = 'negras' then elo end) as elo_negras
-            from fact_participacion
-            group by partida_id
-        ) p on f.partida_id = p.partida_id
-        """
-    )
-
     dims = {
         "dim_jugador": (
             "select jugador_id, nombre_usuario from dim_jugador order by jugador_id"
         ),
         "dim_apertura": (
             "select apertura_id, nombre_apertura, familia_id "
-            "from dim_apertura_df order by apertura_id"
+            "from dim_apertura order by apertura_id"
         ),
         "dim_familia": (
             "select familia_id, nombre_familia, lado_apertura "
-            "from dim_familia_df order by familia_id"
+            "from dim_familia order by familia_id"
         ),
         "dim_tiempo": (
             "select fecha_id, fecha, anio, mes, dia_mes, numero_dia_semana, "
-            "dia_semana, es_fin_semana from dim_tiempo_df order by fecha_id"
+            "dia_semana, es_fin_semana from dim_tiempo order by fecha_id"
         ),
         "dim_ritmo": (
-            "select ritmo_id, tipo_ritmo from dim_ritmo_df order by ritmo_id"
+            "select ritmo_id, tipo_ritmo from dim_ritmo order by ritmo_id"
         ),
     }
     for nombre, consulta in dims.items():
@@ -389,16 +323,6 @@ def build_powerbi_model(
         powerbi_dir / "fact_participacion.parquet",
     )
 
-    # Vista plana para Streamlit y para el reporte de Power BI.
-    dashboard_parquet = Path(dashboard_parquet)
-    dashboard_parquet.parent.mkdir(parents=True, exist_ok=True)
-    _copiar_parquet(
-        con,
-        "select * from dashboard order by fecha, hora_utc, partida_id",
-        dashboard_parquet,
-    )
-
-    filas = con.execute("select count(*) from dashboard").fetchone()[0]
     filas_partidas = con.execute("select count(*) from fact_partida").fetchone()[0]
     filas_participacion = con.execute(
         "select count(*) from fact_participacion"
@@ -408,7 +332,5 @@ def build_powerbi_model(
     return {
         "partidas": int(filas_partidas),
         "participaciones": int(filas_participacion),
-        "filas_dashboard": int(filas),
         "powerbi_dir": str(powerbi_dir),
-        "dashboard_parquet": str(dashboard_parquet),
     }
