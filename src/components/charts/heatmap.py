@@ -2,8 +2,8 @@ import plotly.graph_objects as go
 
 from src import config
 
-ESCALA = [[0, "#F3F3F3"], [0.25, "#F9C7BE"], [0.5, "#F4826E"],
-          [0.75, "#ED4833"], [1, "#8E1F12"]]
+ESCALA = [[0, "#1B2024"], [0.25, "#1F2A2C"], [0.5, "#1B4A3E"],
+          [0.75, "#178A68"], [1, "#12C08C"]]
 
 
 def render(df) -> go.Figure:

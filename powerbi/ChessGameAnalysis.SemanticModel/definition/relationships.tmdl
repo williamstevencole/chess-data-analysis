@@ -1,0 +1,5 @@
+relationship 7ae5ba39-f648-4d3a-bf96-5be401b4d007
+	joinOnDateBehavior: datePartOnly
+	fromColumn: partidas_limpias.UTCDate
+	toColumn: LocalDateTable_e065ea14-382e-47d2-b42f-fde1f4c1c823.Date
+

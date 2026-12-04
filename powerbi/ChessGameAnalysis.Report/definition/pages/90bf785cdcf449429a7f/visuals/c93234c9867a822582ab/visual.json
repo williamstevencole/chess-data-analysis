@@ -1,0 +1,162 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "c93234c9867a822582ab",
+  "position": {
+    "x": 441.66666666666669,
+    "y": 790,
+    "z": 20000,
+    "height": 270,
+    "width": 1458.3333333333335,
+    "tabOrder": 20000
+  },
+  "visual": {
+    "visualType": "BoxandWhiskerByMAQ1823AD39DT234AB532063E128AX",
+    "query": {
+      "queryState": {
+        "measure": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "partidas_limpias"
+                        }
+                      },
+                      "Property": "turnos"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Sum(partidas_limpias.turnos)",
+              "nativeQueryRef": "Average of turnos"
+            }
+          ]
+        },
+        "categoryColor": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "partidas_limpias"
+                    }
+                  },
+                  "Property": "ended_by"
+                }
+              },
+              "queryRef": "partidas_limpias.ended_by",
+              "nativeQueryRef": "ended_by"
+            }
+          ]
+        },
+        "category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "partidas_limpias"
+                    }
+                  },
+                  "Property": "tc_type"
+                }
+              },
+              "queryRef": "partidas_limpias.tc_type",
+              "nativeQueryRef": "tc_type"
+            }
+          ]
+        },
+        "categoryGroup": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "partidas_limpias"
+                    }
+                  },
+                  "Property": "ended_by"
+                }
+              },
+              "queryRef": "partidas_limpias.ended_by",
+              "nativeQueryRef": "ended_by",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "RangeSelector": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "border": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "min": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "max": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Distribución de Turnos por Ritmo y Causa de Fin'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

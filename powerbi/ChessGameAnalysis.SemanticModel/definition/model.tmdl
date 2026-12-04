@@ -1,0 +1,21 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["partidas_limpias"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table partidas_limpias
+ref table DateTableTemplate_f2f6e7bb-fc80-4f11-94b0-3dbebc8869c4
+ref table LocalDateTable_e065ea14-382e-47d2-b42f-fde1f4c1c823
+
+ref cultureInfo en-US
+

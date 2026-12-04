@@ -7,3 +7,8 @@ data/processed/
 .streamlit/secrets.toml
 .streamlit/cache/
 static/manual_de_usuario.pdf
+
+# Power BI: binarios y caches locales (no versionar)
+powerbi/*.pbix
+powerbi/**/.pbi/cache.abf
+powerbi/**/.pbi/localSettings.json

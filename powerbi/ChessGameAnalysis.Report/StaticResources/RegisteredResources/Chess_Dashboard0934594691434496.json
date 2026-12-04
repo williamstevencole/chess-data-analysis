@@ -1,0 +1,277 @@
+{
+  "name": "Chess Dashboard Streamlit",
+  "dataColors": [
+    "#10B981",
+    "#EF4444",
+    "#F59E0B",
+    "#38BDF8",
+    "#A855F7",
+    "#D4AF37",
+    "#64748B",
+    "#F8FAFC"
+  ],
+  "background": "#181E24",
+  "foreground": "#F4EFEA",
+  "tableAccent": "#D4AF37",
+  "good": "#10B981",
+  "bad": "#EF4444",
+  "neutral": "#F59E0B",
+  "maximum": "#12C08C",
+  "center": "#64748B",
+  "minimum": "#1B2024",
+  "null": "#64748B",
+  "secondaryBackground": "#1E2630",
+  "hyperlink": "#D4AF37",
+  "visitedHyperlink": "#F59E0B",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Playfair Display",
+      "fontSize": 28,
+      "color": "#F4EFEA"
+    },
+    "title": {
+      "fontFace": "Playfair Display",
+      "fontSize": 18,
+      "color": "#F4EFEA"
+    },
+    "header": {
+      "fontFace": "Playfair Display",
+      "fontSize": 14,
+      "color": "#F4EFEA"
+    },
+    "label": {
+      "fontFace": "Roboto Condensed",
+      "fontSize": 10,
+      "color": "#94A3B8"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#181E24"
+              }
+            },
+            "transparency": 0,
+            "show": true
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#2C3640"
+              }
+            },
+            "radius": 14
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#F4EFEA"
+              }
+            },
+            "fontFamily": "Playfair Display",
+            "fontSize": 18,
+            "alignment": "center",
+            "bold": false
+          }
+        ],
+        "subTitle": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#94A3B8"
+              }
+            },
+            "fontFamily": "Playfair Display",
+            "fontSize": 12
+          }
+        ],
+        "legend": [
+          {
+            "show": true,
+            "position": "Top",
+            "fontColor": {
+              "solid": {
+                "color": "#94A3B8"
+              }
+            },
+            "fontFamily": "Roboto Condensed",
+            "fontSize": 10
+          }
+        ],
+        "labels": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#94A3B8"
+              }
+            },
+            "fontFamily": "Roboto Condensed",
+            "fontSize": 10
+          }
+        ],
+        "categoryAxis": [
+          {
+            "show": true,
+            "labelColor": {
+              "solid": {
+                "color": "#94A3B8"
+              }
+            },
+            "fontFamily": "Roboto Condensed",
+            "fontSize": 10,
+            "lineColor": {
+              "solid": {
+                "color": "#2C3640"
+              }
+            }
+          }
+        ],
+        "valueAxis": [
+          {
+            "show": true,
+            "labelColor": {
+              "solid": {
+                "color": "#94A3B8"
+              }
+            },
+            "fontFamily": "Roboto Condensed",
+            "fontSize": 10,
+            "gridlineShow": true,
+            "gridlineColor": {
+              "solid": {
+                "color": "#262D35"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#0F1216"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F4EFEA"
+              }
+            },
+            "fontFamily": "Playfair Display",
+            "fontSize": 42
+          }
+        ],
+        "categoryLabels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#94A3B8"
+              }
+            },
+            "fontFamily": "Roboto Condensed",
+            "fontSize": 12
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "header": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#D4AF37"
+              }
+            },
+            "fontFamily": "Roboto Condensed",
+            "fontSize": 12,
+            "bold": true
+          }
+        ],
+        "items": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#94A3B8"
+              }
+            },
+            "fontFamily": "Playfair Display",
+            "fontSize": 11
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "grid": [
+          {
+            "gridVertical": false,
+            "rowPadding": 4,
+            "outlineColor": {
+              "solid": {
+                "color": "#2C3640"
+              }
+            }
+          }
+        ],
+        "columnHeaders": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#F4EFEA"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#1E2630"
+              }
+            },
+            "fontFamily": "Roboto Condensed",
+            "fontSize": 11,
+            "bold": true
+          }
+        ],
+        "values": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#F4EFEA"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#181E24"
+              }
+            },
+            "fontFamily": "Playfair Display",
+            "fontSize": 11
+          }
+        ]
+      }
+    }
+  }
+}
