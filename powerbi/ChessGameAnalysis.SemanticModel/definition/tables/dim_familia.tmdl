@@ -1,0 +1,33 @@
+table dim_familia
+	lineageTag: df6b19b9-b200-480a-9700-22ac2cdf293c
+
+	column familia_id
+		dataType: int64
+		lineageTag: 31a54180-87d3-4011-b85f-d73f10b688b3
+		summarizeBy: none
+		sourceColumn: familia_id
+
+	column nombre_familia
+		dataType: string
+		lineageTag: 98a431e1-deb8-4803-8535-faa46cbbbd50
+		summarizeBy: none
+		sourceColumn: nombre_familia
+
+	column lado_apertura
+		dataType: string
+		lineageTag: fbb35506-7a84-4de3-b499-02da4bab963a
+		summarizeBy: none
+		sourceColumn: lado_apertura
+
+	partition dim_familia = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:/Users/William/Documents/Visualizacion/chess-data-analysis/datasets/dim_familia.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

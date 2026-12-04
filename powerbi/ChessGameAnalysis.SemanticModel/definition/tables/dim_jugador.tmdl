@@ -1,0 +1,27 @@
+table dim_jugador
+	lineageTag: aa3b055b-322d-4d6d-8319-4e9b8cdcf765
+
+	column jugador_id
+		dataType: int64
+		lineageTag: 1155dd82-df7c-40c8-99bb-de2d70bc00ad
+		summarizeBy: none
+		sourceColumn: jugador_id
+
+	column nombre_usuario
+		dataType: string
+		lineageTag: ef2fbc65-185d-4031-bc17-e32cb1436f37
+		summarizeBy: none
+		sourceColumn: nombre_usuario
+
+	partition dim_jugador = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:/Users/William/Documents/Visualizacion/chess-data-analysis/datasets/dim_jugador.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

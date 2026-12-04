@@ -1,0 +1,63 @@
+table dim_tiempo
+	lineageTag: 99010a85-278a-4f2b-a1c1-8dd8e789aed3
+
+	column fecha_id
+		dataType: int64
+		lineageTag: 843bafd9-dd0b-4ba0-8ca0-36c2fbb64caa
+		summarizeBy: none
+		sourceColumn: fecha_id
+
+	column fecha
+		dataType: string
+		lineageTag: 8c7f0549-55ea-4bbd-abbd-59f866b3b9d2
+		summarizeBy: none
+		sourceColumn: fecha
+
+	column anio
+		dataType: int64
+		lineageTag: 7e965dc5-e003-4f48-83cd-0dec1dff0053
+		summarizeBy: none
+		sourceColumn: anio
+
+	column mes
+		dataType: int64
+		lineageTag: 399b64bc-b6e0-4f58-94f5-4ba6e4ec6a26
+		summarizeBy: none
+		sourceColumn: mes
+
+	column dia_mes
+		dataType: int64
+		lineageTag: d95afdc9-c4a8-45b5-8266-e8718501d5fb
+		summarizeBy: none
+		sourceColumn: dia_mes
+
+	column numero_dia_semana
+		dataType: int64
+		lineageTag: aab70ed9-0926-4a64-88d6-b32d2d2bad65
+		summarizeBy: none
+		sourceColumn: numero_dia_semana
+
+	column dia_semana
+		dataType: string
+		lineageTag: 7fd65446-9976-46b6-84df-f1ba7e97c284
+		summarizeBy: none
+		sourceColumn: dia_semana
+
+	column es_fin_semana
+		dataType: int64
+		lineageTag: dc3db994-e776-4582-b1dd-36476fe30f22
+		summarizeBy: none
+		sourceColumn: es_fin_semana
+
+	partition dim_tiempo = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:/Users/William/Documents/Visualizacion/chess-data-analysis/datasets/dim_tiempo.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

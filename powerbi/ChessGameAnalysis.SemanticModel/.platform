@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "ChessGameAnalysis"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1fb2666d-bc17-4e24-894c-b41eb5ed72ee"
+  }
+}

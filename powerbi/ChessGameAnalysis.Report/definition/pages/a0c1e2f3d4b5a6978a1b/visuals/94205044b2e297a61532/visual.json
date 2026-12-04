@@ -1,0 +1,102 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "hero",
+  "position": {
+    "x": 20,
+    "y": 273,
+    "z": 1000,
+    "height": 179,
+    "width": 1880,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "BIENVENIDA",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "Roboto Condensed",
+                      "fontSize": "12pt",
+                      "color": "#D4AF37"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Explora cómo se juega y cómo termina el ajedrez",
+                    "textStyle": {
+                      "fontFamily": "Playfair Display",
+                      "fontSize": "24pt",
+                      "color": "#F4EFEA"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Este dashboard usa una muestra de partidas para ver qué ritmos se juegan más, cómo terminan las partidas y qué aperturas dan mejores resultados según el nivel de los jugadores.",
+                    "textStyle": {
+                      "fontFamily": "Roboto Condensed",
+                      "fontSize": "14pt",
+                      "color": "#F4EFEA"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Los resultados son asociaciones observadas en la muestra, no garantías.",
+                    "textStyle": {
+                      "fontFamily": "Roboto Condensed",
+                      "fontSize": "12pt",
+                      "color": "#F4EFEA"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

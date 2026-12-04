@@ -1,0 +1,113 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "a6d7205b1beb4593bcd4",
+  "position": {
+    "x": 1167.7777777777778,
+    "y": 500,
+    "z": 17000,
+    "height": 244.44444444444443,
+    "width": 731.11111111111109,
+    "tabOrder": 17000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_familia"
+                    }
+                  },
+                  "Property": "nombre_familia"
+                }
+              },
+              "queryRef": "dim_familia.nombre_familia",
+              "nativeQueryRef": "family",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_partida"
+                    }
+                  },
+                  "Property": "Tasa Abandono Global"
+                }
+              },
+              "queryRef": "fact_partida.Tasa Abandono Global",
+              "nativeQueryRef": "Tasa Abandono Global"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_partida"
+                  }
+                },
+                "Property": "Tasa Abandono Global"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_partida"
+                        }
+                      },
+                      "Property": "Color Abandono Familia"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tasa de abandono por familia'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

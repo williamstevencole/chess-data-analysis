@@ -1,0 +1,51 @@
+table fact_participacion
+	lineageTag: 76a195b8-e523-4be7-8510-5f5a35cfb2fc
+
+	column partida_id
+		dataType: string
+		isHidden
+		lineageTag: 120c1097-f152-44d5-9c76-5779d76a5971
+		summarizeBy: none
+		sourceColumn: partida_id
+
+	column jugador_id
+		dataType: int64
+		isHidden
+		lineageTag: 3a2796d7-14ee-4332-a086-ccc601ae9d81
+		summarizeBy: none
+		sourceColumn: jugador_id
+
+	column color
+		dataType: string
+		lineageTag: 3ce2ba4c-8d88-4c66-94a8-4e7046e47378
+		summarizeBy: none
+		sourceColumn: color
+
+	column elo
+		dataType: int64
+		lineageTag: b45b2db8-3e36-47e9-bb22-b29d081e3890
+		summarizeBy: none
+		sourceColumn: elo
+
+	column puntos
+		dataType: double
+		lineageTag: 8d09bc3e-691a-493c-b9e5-7d9a36afa430
+		summarizeBy: sum
+		sourceColumn: puntos
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_participacion = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:/Users/William/Documents/Visualizacion/chess-data-analysis/datasets/fact_participacion.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

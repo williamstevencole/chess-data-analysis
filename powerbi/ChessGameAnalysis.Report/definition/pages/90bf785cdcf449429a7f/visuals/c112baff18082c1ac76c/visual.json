@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "c112baff18082c1ac76c",
+  "position": {
+    "x": 916.404077849861,
+    "y": 21.3531047265987,
+    "z": 24001,
+    "height": 85.4124189063948,
+    "width": 992.91936978683964
+  },
+  "visual": {
+    "visualType": "pageNavigator",
+    "objects": {
+      "glow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "howCreated": "InsertVisualButton"
+}

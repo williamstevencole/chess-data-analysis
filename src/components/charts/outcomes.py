@@ -8,16 +8,17 @@ from src.data.queries import PHASES
 CAUSAS = ("jaque mate", "abandono", "tiempo", "tablas")
 NOMBRES = {"jaque mate": "Mate", "abandono": "Abandono", "tiempo": "Por tiempo",
            "tablas": "Tablas"}
-COLORES = {"jaque mate": "#2B2B2B", "abandono": "#7B4EA3",
-           "tiempo": "#ED4833", "tablas": "#2A9D8F"}
+COLORES = {"jaque mate": config.COLORS["info"], "abandono": config.COLORS["black"],
+           "tiempo": config.COLORS["warning"], "tablas": config.COLORS["draw"]}
 AREAS = {
-    "Mate": "#2B2B2B", "Abandono": "#7B4EA3",
-    "Por tiempo": "#ED4833", "Tablas": "#2A9D8F",
-    "Das mate": "#2B2B2B", "Rival abandona": "#7B4EA3",
-    "Ganas por tiempo": "#2A9D8F", "Recibes mate": "#8E1F12",
-    "Abandonas": "#ED4833", "Pierdes por tiempo": "#F9C7BE",
+    "Mate": config.COLORS["info"], "Abandono": config.COLORS["black"],
+    "Por tiempo": config.COLORS["warning"], "Tablas": config.COLORS["draw"],
+    "Das mate": "#047857", "Rival abandona": "#10B981",
+    "Ganas por tiempo": "#6EE7B7", "Recibes mate": "#991B1B",
+    "Abandonas": "#EF4444", "Pierdes por tiempo": "#FCA5A5",
 }
-ESCALA = ((0, (243, 243, 243)), (0.5, (249, 199, 190)), (1, (237, 72, 51)))
+ESCALA = ((0, (27, 32, 36)), (0.35, (92, 83, 48)), (0.6, (181, 133, 43)),
+          (1, (200, 50, 60)))
 
 
 def _leyenda() -> dict:

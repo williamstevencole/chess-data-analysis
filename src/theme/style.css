@@ -1,18 +1,18 @@
 :root {
-  --canvas: #E6E6E6;
-  --card: #FFFFFF;
-  --border: #C9C9C9;
-  --line: #D0D0D0;
-  --text: #2B2B2B;
-  --ink: #2B2B2B;
-  --ink-2: #4A4A4A;
-  --text-2: #4A4A4A;
-  --text-3: #3D3D3D;
-  --kpi-bg: #FFFFFF;
-  --plot-bg: #FFFFFF;
-  --success: #2B2B2B;
-  --alert: #ED4833;
-  --gold: #ED4833;
+  --canvas: #0F1216;
+  --card: #181E24;
+  --border: #2C3640;
+  --line: #2C3640;
+  --text: #F4EFEA;
+  --ink: #F4EFEA;
+  --ink-2: #94A3B8;
+  --text-2: #94A3B8;
+  --text-3: #6C7787;
+  --kpi-bg: #1E2630;
+  --plot-bg: #111518;
+  --success: #10B981;
+  --alert: #EF4444;
+  --gold: #D4AF37;
   --serif: "Playfair Display", Georgia, serif;
   --s: min(calc(100vw / 1728), calc(100vh / 1117));
   --bw-lg: max(2px, calc(3 * var(--s)));
@@ -110,7 +110,7 @@
   text-align: center;
 }
 .st-key-header_box .stButton button[kind="primary"] p {
-  color: #FFFFFF !important;
+  color: var(--canvas) !important;
   font-weight: 700 !important;
 }
 .st-key-header_box .stButton button div[data-testid="stMarkdownContainer"] {
@@ -223,7 +223,7 @@
   align-items: center;
   justify-content: center;
   background: var(--ink);
-  color: #FFFFFF;
+  color: var(--canvas);
   font-size: calc(20 * var(--s));
   border-radius: 4px;
 }
@@ -237,7 +237,7 @@
   justify-content: center;
 }
 .st-key-manual_link p {
-  color: #FFFFFF !important;
+  color: var(--canvas) !important;
   font-family: var(--serif);
   font-size: max(13px, calc(20 * var(--s))) !important;
 }
@@ -305,14 +305,14 @@
   color: var(--ink);
 }
 [data-testid="stSlider"] div[style*="translate(-50%, -50%)"] {
-  background: var(--gold);
+  background: #D9D9D9;
   width: 14px;
   height: 14px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, .5);
 }
 .st-key-filter_card [data-testid="stButtonGroup"] button {
-  background: #F1F1F1;
-  border: 1.5px solid #8C8C8C;
+  background: var(--card);
+  border: 1.5px solid var(--line);
   min-height: 0;
   padding: calc(3 * var(--s)) calc(10 * var(--s));
 }
@@ -326,7 +326,7 @@
   border-color: var(--gold);
 }
 .st-key-filter_card [data-testid="stButtonGroup"] button[kind="pillsActive"] p {
-  color: #FFFFFF !important;
+  color: var(--canvas) !important;
 }
 .st-key-filter_card [data-testid="stCaptionContainer"] p {
   font-size: max(10px, calc(12 * var(--s))) !important;
@@ -334,7 +334,7 @@
 }
 .st-key-filter_card [data-baseweb="select"] > div {
   background: var(--card);
-  border: 1.5px solid #8C8C8C;
+  border: 1.5px solid var(--border);
   border-radius: 8px;
   min-height: 0;
   font-family: var(--serif);
@@ -374,10 +374,10 @@
   white-space: nowrap;
   font-family: var(--serif);
   font-size: max(13px, calc(20 * var(--s))) !important;
-  color: #FFFFFF !important;
+  color: #F4F7F5 !important;
 }
 .st-key-export_excel button:hover,
-.st-key-download_excel button:hover { background: #4A4A4A !important; }
+.st-key-download_excel button:hover { background: #22C995 !important; }
 .st-key-filter_card [data-testid="stCaptionContainer"] { text-align: center; }
 
 .kpi-card {
@@ -468,12 +468,12 @@
 .rank-pct { color: var(--success); white-space: nowrap; }
 .rank-bar {
   height: calc(22 * var(--s));
-  background: #D0D0D0;
+  background: #4A4A55;
 }
 .rank-bar span {
   display: block;
   height: 100%;
-  background: var(--gold);
+  background: var(--success);
 }
 [class*="st-key-card_"] > .stElementContainer:has(.heat-scroll) {
   flex: 1 1 0 !important;

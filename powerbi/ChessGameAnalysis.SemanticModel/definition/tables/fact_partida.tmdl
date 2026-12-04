@@ -1,0 +1,326 @@
+table fact_partida
+	lineageTag: 81cfed22-6870-448b-b55e-0551aecbfba8
+
+	measure '% Victorias Blancas' = DIVIDE(CALCULATE(COUNTROWS(fact_partida), fact_partida[resultado] = "1-0"), [Total Partidas], 0)
+		formatString: 0.0%
+		displayFolder: Resumen
+		lineageTag: 9e53038d-f919-4b27-b238-2d53873da73c
+
+	measure 'Promedio Turnos' = AVERAGE(fact_partida[turnos])
+		formatString: 0.0
+		displayFolder: Resumen
+		lineageTag: 0b495d7e-82aa-4fc9-9801-d894075e0e3d
+
+	measure '% Victorias Negras' =
+			
+			DIVIDE(
+			    CALCULATE(COUNTROWS(fact_partida), fact_partida[resultado] = "0-1"),
+			    [Total Partidas],
+			    0
+			)
+		formatString: 0.0%
+		displayFolder: Resumen
+		lineageTag: 779cc713-642c-46a4-8e05-00f87df14b03
+
+	measure 'Total Partidas' = COUNTROWS(fact_partida)
+		formatString: 0
+		displayFolder: Resumen
+		lineageTag: 1ad4fe85-3ee4-4f3a-9755-a551fbdfee0f
+
+	measure 'Apertura Mas Jugada' =
+			
+			CALCULATE(
+			    FIRSTNONBLANK(dim_familia[nombre_familia], 1),
+			    TOPN(1, ALLSELECTED(dim_familia[nombre_familia]), [Total Partidas], DESC)
+			)
+		displayFolder: Resumen
+		lineageTag: 77f5130e-1b08-4bb8-a2b4-c86d2721ae45
+
+	measure 'Tasa Abandono Global' =
+			
+			DIVIDE(
+			    CALCULATE(COUNTROWS(fact_partida), fact_partida[motivo_fin] = "abandono"),
+			    [Total Partidas],
+			    0
+			)
+		formatString: 0.0%
+		displayFolder: Abandono
+		lineageTag: 7de5a167-bcdc-4b64-8046-c1706a6ad4a2
+
+	measure 'Tasa Abandono Temprano' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        COUNTROWS(fact_partida),
+			        fact_partida[motivo_fin] = "abandono",
+			        fact_partida[turnos] <= 15
+			    ),
+			    [Total Partidas],
+			    0
+			)
+		formatString: 0.0%
+		displayFolder: Abandono
+		lineageTag: da75f27b-ae20-4e30-8b46-8eee638dc60c
+
+	measure 'Tasa Jaque Mate' =
+			
+			DIVIDE(
+			    CALCULATE(COUNTROWS(fact_partida), fact_partida[motivo_fin] = "jaque mate"),
+			    [Total Partidas],
+			    0
+			)
+		formatString: 0.0%
+		displayFolder: Abandono
+		lineageTag: eb5cf29c-596d-4693-ab5d-b9ddd7917677
+
+	measure 'Tasa Derrota Tiempo' =
+			
+			DIVIDE(
+			    CALCULATE(COUNTROWS(fact_partida), fact_partida[motivo_fin] = "tiempo"),
+			    [Total Partidas],
+			    0
+			)
+		formatString: 0.0%
+		displayFolder: Abandono
+		lineageTag: f3121646-9c3f-40da-96a1-1ba37fe86d58
+
+	measure 'Probabilidad Abandono' = [Tasa Abandono Global]
+		formatString: 0.0%
+		displayFolder: Abandono
+		lineageTag: 49626a06-ffc1-4b0c-9ede-0fd2f155aca8
+
+	measure 'Turno Critico Colapso' =
+			
+			ROUND(
+			    CALCULATE(
+			        MEDIAN(fact_partida[turnos]),
+			        fact_partida[motivo_fin] IN {"abandono", "tiempo", "jaque mate"}
+			    ),
+			    0
+			)
+		displayFolder: Tiempo
+		lineageTag: eaea976c-1e1b-40cd-a341-72d4b1b55064
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Tasa Derrota Global' =
+			
+			DIVIDE(
+			    CALCULATE(COUNTROWS(fact_partida), fact_partida[resultado] IN {"1-0", "0-1"}),
+			    [Total Partidas],
+			    0
+			)
+		formatString: 0.0%
+		displayFolder: Abandono
+		lineageTag: 7bb2e77a-801d-4eba-ae1a-9adc0a17bb41
+
+	measure 'Estructura Recomendada' =
+			
+			CALCULATE(
+			    FIRSTNONBLANK(fact_partida[Estructura ECO], 1),
+			    TOPN(
+			        1,
+			        FILTER(ALLSELECTED(fact_partida[Estructura ECO]), [Total Partidas] >= 50),
+			        [Tasa Abandono Temprano],
+			        ASC
+			    )
+			)
+		displayFolder: Recomendaciones
+		lineageTag: 1ef05fcb-22b6-44ac-a6a4-d4d872161a66
+
+	measure 'Ritmo Recomendado' =
+			
+			CALCULATE(
+			    FIRSTNONBLANK(dim_ritmo[tipo_ritmo], 1),
+			    TOPN(
+			        1,
+			        FILTER(ALLSELECTED(dim_ritmo[tipo_ritmo]), [Total Partidas] >= 50),
+			        [Tasa Abandono Temprano],
+			        ASC
+			    )
+			)
+		displayFolder: Recomendaciones
+		lineageTag: 5d3f7699-429f-452f-880e-eb64ec745679
+
+	measure 'Apertura Recomendada' =
+			
+			CALCULATE(
+			    FIRSTNONBLANK(dim_familia[nombre_familia], 1),
+			    TOPN(
+			        1,
+			        FILTER(ALLSELECTED(dim_familia[nombre_familia]), [Total Partidas] >= 50),
+			        [Tasa Abandono Temprano],
+			        ASC
+			    )
+			)
+		displayFolder: Recomendaciones
+		lineageTag: 063e59a8-ec26-43cf-aca9-68016b4f77d2
+
+	measure 'Reduccion Estimada Abandono' = ```
+			
+			VAR TasaPromedio = [Tasa Abandono Temprano]
+			VAR TasaOptima = 
+			    MINX(
+			        FILTER(ALLSELECTED(dim_familia[nombre_familia]), [Total Partidas] >= 50),
+			        [Tasa Abandono Temprano]
+			    )
+			RETURN
+			MAX(0, TasaPromedio - TasaOptima)
+			```
+		displayFolder: Recomendaciones
+		lineageTag: 0ae6b2e6-e197-4ecf-bd6f-d763effc9db6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Color Abandono Familia' = IF(RANKX(ALLSELECTED(dim_familia[nombre_familia]), [Tasa Abandono Global],, DESC, Dense) <= 4, "#D4AF37", "#F4EFEA")
+		displayFolder: Colores
+		lineageTag: dd3e2fbb-a7ac-8607-96d8-fa1a408a8f3e
+
+	measure '% Desenlace Fase' = DIVIDE([Total Partidas], CALCULATE([Total Partidas], ALL(fact_partida[motivo_fin])))
+		formatString: 0.0%
+		displayFolder: Abandono
+		lineageTag: dbb3ec31-0189-f4e5-46da-611020dabe03
+
+	column partida_id
+		dataType: string
+		lineageTag: 16975f9a-03fe-4cae-928a-8c39651f7d62
+		summarizeBy: none
+		sourceColumn: partida_id
+
+	column fecha_id
+		dataType: int64
+		isHidden
+		lineageTag: 4e8e8778-5a24-4a25-801a-55bd57d2cc85
+		summarizeBy: none
+		sourceColumn: fecha_id
+
+	column apertura_id
+		dataType: int64
+		isHidden
+		lineageTag: da58f39c-2ef2-4fe7-8680-b806815b67d4
+		summarizeBy: none
+		sourceColumn: apertura_id
+
+	column familia_id
+		dataType: int64
+		isHidden
+		lineageTag: cb5d5fe5-c784-472b-91d3-e01a2011243a
+		summarizeBy: none
+		sourceColumn: familia_id
+
+	column ritmo_id
+		dataType: int64
+		isHidden
+		lineageTag: 864fb453-5b0a-43da-85e2-2ee5f6a82093
+		summarizeBy: none
+		sourceColumn: ritmo_id
+
+	column hora_utc
+		dataType: int64
+		lineageTag: f6660afd-2125-4e22-9f8c-462282dddf4c
+		summarizeBy: none
+		sourceColumn: hora_utc
+
+	column resultado
+		dataType: string
+		lineageTag: 2a61c1cb-8067-44d2-a7a6-fe5f40455e11
+		summarizeBy: none
+		sourceColumn: resultado
+
+	column motivo_fin
+		dataType: string
+		lineageTag: 8213484f-52fe-4db7-ae55-9145866c1057
+		summarizeBy: none
+		sourceColumn: motivo_fin
+
+	column codigo_eco
+		dataType: string
+		lineageTag: 37591ba1-b8d5-4536-97f7-1daab448df42
+		summarizeBy: none
+		sourceColumn: codigo_eco
+
+	column grupo_eco
+		dataType: string
+		lineageTag: e99048c5-a918-4d7a-9890-7ebb009c4f20
+		summarizeBy: none
+		sourceColumn: grupo_eco
+
+	column turnos
+		dataType: double
+		lineageTag: a6e5ca85-1d5d-4a25-bb11-2ec338d73082
+		summarizeBy: none
+		sourceColumn: turnos
+
+	column elo_promedio
+		dataType: double
+		lineageTag: 36b2cfaa-c9b1-4fa0-ae64-5d32bbcd74fc
+		summarizeBy: none
+		sourceColumn: elo_promedio
+
+	column banda_elo
+		dataType: string
+		lineageTag: d5f897a0-135b-44e9-ba74-9758fc291a8c
+		summarizeBy: none
+		sourceColumn: banda_elo
+
+	column 'Color Ganador' =
+			
+			SWITCH(
+			    fact_partida[resultado],
+			    "1-0", "Victoria Blancas",
+			    "0-1", "Victoria Negras",
+			    "1/2-1/2", "Tablas",
+			    "Otro"
+			)
+		displayFolder: Clasificacion
+		lineageTag: ec5602f3-9490-4847-beb4-44bf64c170e5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fase Turnos' =
+			
+			SWITCH(
+			    TRUE(),
+			    fact_partida[turnos] <= 10, "1-10",
+			    fact_partida[turnos] <= 20, "11-20",
+			    fact_partida[turnos] <= 30, "21-30",
+			    fact_partida[turnos] <= 40, "31-40",
+			    fact_partida[turnos] <= 50, "41-50",
+			    "51+"
+			)
+		displayFolder: Clasificacion
+		lineageTag: 8d0629d2-3f80-49c8-a706-eb042dde145d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Estructura ECO' =
+			
+			SWITCH(
+			    LEFT(fact_partida[codigo_eco], 1),
+			    "A", "Flanco (ECO A)",
+			    "B", "Semiabiertas (ECO B)",
+			    "C", "Abiertas (ECO C)",
+			    "D", "Cerradas (ECO D)",
+			    "E", "Semicerradas / Indias (ECO E)",
+			    "Otras"
+			)
+		displayFolder: Clasificacion
+		lineageTag: 58ce8bd8-0b38-4f17-9af8-a16afc338a8e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_partida = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:/Users/William/Documents/Visualizacion/chess-data-analysis/datasets/fact_partida.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

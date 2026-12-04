@@ -1,0 +1,198 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "pestanas",
+  "position": {
+    "x": 970,
+    "y": 470,
+    "z": 3000,
+    "height": 470,
+    "width": 930,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Pestañas del dashboard",
+                    "textStyle": {
+                      "fontFamily": "Playfair Display",
+                      "fontSize": "18pt",
+                      "color": "#F4EFEA",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "1  ",
+                    "textStyle": {
+                      "fontFamily": "Roboto Condensed",
+                      "fontSize": "14pt",
+                      "color": "#D4AF37",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Panorama competitivo: ",
+                    "textStyle": {
+                      "fontFamily": "Roboto Condensed",
+                      "fontSize": "14pt",
+                      "color": "#F4EFEA",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "cuántas partidas hay, quién gana más y en qué ritmo se juega.",
+                    "textStyle": {
+                      "fontFamily": "Roboto Condensed",
+                      "fontSize": "14pt",
+                      "color": "#F4EFEA"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "2  ",
+                    "textStyle": {
+                      "fontFamily": "Roboto Condensed",
+                      "fontSize": "14pt",
+                      "color": "#D4AF37",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Auditoría de aperturas: ",
+                    "textStyle": {
+                      "fontFamily": "Roboto Condensed",
+                      "fontSize": "14pt",
+                      "color": "#F4EFEA",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "qué aperturas se juegan más y cómo terminan.",
+                    "textStyle": {
+                      "fontFamily": "Roboto Condensed",
+                      "fontSize": "14pt",
+                      "color": "#F4EFEA"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "3  ",
+                    "textStyle": {
+                      "fontFamily": "Roboto Condensed",
+                      "fontSize": "14pt",
+                      "color": "#D4AF37",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Probabilidades y supervivencia de reloj: ",
+                    "textStyle": {
+                      "fontFamily": "Roboto Condensed",
+                      "fontSize": "14pt",
+                      "color": "#F4EFEA",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "cómo y en qué turno terminan las partidas.",
+                    "textStyle": {
+                      "fontFamily": "Roboto Condensed",
+                      "fontSize": "14pt",
+                      "color": "#F4EFEA"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "4  ",
+                    "textStyle": {
+                      "fontFamily": "Roboto Condensed",
+                      "fontSize": "14pt",
+                      "color": "#D4AF37",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Recomendador estratégico: ",
+                    "textStyle": {
+                      "fontFamily": "Roboto Condensed",
+                      "fontSize": "14pt",
+                      "color": "#F4EFEA",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "qué aperturas y ritmos tienen menor tasa de derrota.",
+                    "textStyle": {
+                      "fontFamily": "Roboto Condensed",
+                      "fontSize": "14pt",
+                      "color": "#F4EFEA"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2C3640'"
+                    }
+                  }
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
