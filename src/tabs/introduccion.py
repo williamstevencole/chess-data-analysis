@@ -1,6 +1,6 @@
 import streamlit as st
 
-MANUAL = "app/static/manual_de_usuario.pdf"
+MANUAL = "https://heyzine.com/flip-book/059238a6a9.html#page/1"
 
 
 def render(_filters=None) -> None:
@@ -43,5 +43,5 @@ def render(_filters=None) -> None:
         """,
         unsafe_allow_html=True,
     )
-    st.link_button("Abrir manual de usuario (PDF)", MANUAL, key="manual_link",
+    st.link_button("Abrir manual de usuario", MANUAL, key="manual_link",
                    width="stretch")
