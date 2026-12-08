@@ -43,8 +43,8 @@ def render(filters: Filters) -> None:
                 glob = data["global"]
                 if glob["total"]:
                     st.caption(f"Global de la muestra: blancas "
-                               f"{_pct(glob['white_win_pct'])} · negras "
-                               f"{_pct(glob['black_win_pct'])}")
+                               f"{_pct(glob['pct_victorias_blancas'])} · negras "
+                               f"{_pct(glob['pct_victorias_negras'])}")
                 st.plotly_chart(
                     bars.horizontal_winrates(data["top"], color=filters.color),
                     width="stretch", config=PLOT, theme=None, height="stretch",

@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "b3fad22dce4b6ae64033",
   "position": {
-    "x": 441.66666666666669,
+    "x": 441.6666666666667,
     "y": 790,
     "z": 15000,
     "height": 270,
@@ -60,11 +60,11 @@
                       "Entity": "fact_partida"
                     }
                   },
-                  "Property": "% Derrota Blancas"
+                  "Property": "% Derrota Blancas Min500"
                 }
               },
-              "queryRef": "fact_partida.% Derrota Blancas",
-              "nativeQueryRef": "% Derrota Blancas"
+              "queryRef": "fact_partida.% Derrota Blancas Min500",
+              "nativeQueryRef": "% Derrota Blancas Min500"
             }
           ]
         }
@@ -79,7 +79,7 @@
                     "Entity": "fact_partida"
                   }
                 },
-                "Property": "% Derrota Blancas"
+                "Property": "% Derrota Blancas Min500"
               }
             },
             "direction": "Descending"
@@ -287,74 +287,6 @@
     "drillFilterOtherVisuals": true
   },
   "filterConfig": {
-    "filters": [
-      {
-        "name": "13cda3713bc078d39415",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_ritmo"
-              }
-            },
-            "Property": "tipo_ritmo"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "r",
-              "Entity": "dim_ritmo",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "r"
-                          }
-                        },
-                        "Property": "tipo_ritmo"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'bullet'"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'classical'"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'blitz'"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        }
-      }
-    ]
+    "filters": []
   }
 }
