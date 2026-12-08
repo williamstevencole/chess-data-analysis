@@ -171,6 +171,28 @@ def family_profile(conn, filters: Filters,
     ).df()
 
 
+def early_abandon_by_family(conn, filters: Filters, limit: int = 10,
+                            min_games: int = config.MIN_GAMES) -> pd.DataFrame:
+    """Porcentaje de partidas en que el jugador que lleva la familia pierde
+    por abandono antes del turno EARLY_ABANDON_TURNS."""
+    where, params = _where(filters)
+    return conn.execute(
+        f"""
+        select family, opening_side, count(*) as partidas,
+               100.0 * count(*) filter (
+                   where ended_by = 'abandono' and turnos <= ?
+                     and ((opening_side = 'blancas' and Result = '0-1')
+                          or (opening_side = 'negras' and Result = '1-0'))
+               ) / count(*) as early_loss_pct
+        from games where {where}
+        group by 1, 2 having count(*) >= ?
+        order by early_loss_pct desc, partidas desc, family
+        limit ?
+        """,
+        [config.EARLY_ABANDON_TURNS, *params, min_games, limit],
+    ).df()
+
+
 def opening_variants(conn, filters: Filters, limit: int = 50,
                      min_games: int = config.MIN_GAMES) -> pd.DataFrame:
     where, params = _where(filters)
@@ -236,6 +258,18 @@ def _outcome_columns(view: str) -> str:
     )
 
 
+def _derrota_tiempo_abandono(view: str) -> str:
+    """Porcentaje que termina por tiempo o abandono. En perspectiva de un color
+    solo cuenta las derrotas de ese color."""
+    if view == "general":
+        condicion = "ended_by in ('tiempo', 'abandono')"
+        nombre = "Tiempo o abandono"
+    else:
+        condicion = f"ended_by in ('tiempo', 'abandono') and Result = '{LOSS[view]}'"
+        nombre = "Derrota por tiempo o abandono"
+    return f'100.0 * count(*) filter (where {condicion}) / count(*) as "{nombre}"'
+
+
 def clock_kpis(conn, filters: Filters) -> dict:
     where, params = _where(filters)
     extra = ("" if filters.view == "general"
@@ -259,7 +293,8 @@ def family_outcomes(conn, filters: Filters,
     where, params = _where(filters)
     return conn.execute(
         f"""
-        select family, count(*) as partidas, {_outcome_columns(filters.view)}
+        select family, count(*) as partidas, {_derrota_tiempo_abandono(filters.view)},
+               {_outcome_columns(filters.view)}
         from games where {where}
         group by 1 having count(*) >= ?
         order by partidas desc, family
@@ -356,27 +391,26 @@ def recommendation(conn, filters: Filters,
         [derrota, *params],
     ).fetchone()[0]
 
-    def mejor(columna: str):
-        return conn.execute(
-            f"""
-            select {columna},
-                   100.0 * count(*) filter (where Result = ?) / count(*) as loss_pct
-            from games where {where} and eco_group <> 'sin dato' and tc_type <> 'otro'
-            group by 1 having count(*) >= ?
-            order by loss_pct, 1
-            limit 1
-            """,
-            [derrota, *params, min_games],
-        ).fetchone()
+    # Mejor combinación de estructura ECO y ritmo, evaluada en conjunto.
+    combo = conn.execute(
+        f"""
+        select eco_group, tc_type,
+               100.0 * count(*) filter (where Result = ?) / count(*) as loss_pct
+        from games where {where} and eco_group <> 'sin dato' and tc_type <> 'otro'
+        group by 1, 2 having count(*) >= ?
+        order by loss_pct, 1, 2
+        limit 1
+        """,
+        [derrota, *params, min_games],
+    ).fetchone()
 
-    grupo, ritmo = mejor("eco_group"), mejor("tc_type")
     aperturas = top_openings(conn, filters, filters.side, 1, min_games)
     apertura = None if aperturas.empty else aperturas.iloc[0]
     return {
         "total_loss_pct": base,
-        "eco_group": grupo[0] if grupo else None,
-        "eco_group_loss_pct": grupo[1] if grupo else None,
-        "tc_type": ritmo[0] if ritmo else None,
+        "eco_group": combo[0] if combo else None,
+        "eco_group_loss_pct": combo[2] if combo else None,
+        "tc_type": combo[1] if combo else None,
         "opening": None if apertura is None else apertura["apertura"],
         "reduction": None if apertura is None else base - float(apertura["loss_pct"]),
     }

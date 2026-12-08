@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "181e229faa6617789772",
   "position": {
-    "x": 456.25,
-    "y": 492.5,
+    "x": 456,
+    "y": 515,
     "z": 12000,
-    "height": 261.25,
+    "height": 239,
     "width": 640,
     "tabOrder": 12000
   },
@@ -61,11 +61,11 @@
                       "Entity": "fact_partida"
                     }
                   },
-                  "Property": "Total Partidas"
+                  "Property": "% Desenlace Familia"
                 }
               },
-              "queryRef": "fact_partida.Total Partidas",
-              "nativeQueryRef": "Total Partidas"
+              "queryRef": "fact_partida.% Desenlace Familia",
+              "nativeQueryRef": "% Desenlace Familia"
             }
           ]
         }
@@ -194,6 +194,31 @@
             "metadata": "fact_partida.Total Partidas"
           }
         }
+      ],
+      "total": [
+        {
+          "properties": {}
+        }
+      ],
+      "subTotals": [
+        {
+          "properties": {
+            "rowSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "columnSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -216,98 +241,45 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "12e8e0662fead8f06ce2",
+        "name": "min500",
         "field": {
-          "Column": {
+          "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "dim_familia"
+                "Entity": "fact_partida"
               }
             },
-            "Property": "nombre_familia"
+            "Property": "Total Partidas"
           }
         },
-        "type": "TopN",
+        "type": "Advanced",
         "filter": {
           "Version": 2,
           "From": [
             {
-              "Name": "subquery",
-              "Expression": {
-                "Subquery": {
-                  "Query": {
-                    "Version": 2,
-                    "From": [
-                      {
-                        "Name": "f",
-                        "Entity": "dim_familia",
-                        "Type": 0
-                      }
-                    ],
-                    "Select": [
-                      {
-                        "Column": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Source": "f"
-                            }
-                          },
-                          "Property": "nombre_familia"
-                        },
-                        "Name": "field"
-                      }
-                    ],
-                    "OrderBy": [
-                      {
-                        "Direction": 2,
-                        "Expression": {
-                          "Aggregation": {
-                            "Expression": {
-                              "Column": {
-                                "Expression": {
-                                  "SourceRef": {
-                                    "Source": "f"
-                                  }
-                                },
-                                "Property": "nombre_familia"
-                              }
-                            },
-                            "Function": 3
-                          }
-                        }
-                      }
-                    ],
-                    "Top": 10
-                  }
-                }
-              },
-              "Type": 2
-            },
-            {
               "Name": "f",
-              "Entity": "dim_familia",
+              "Entity": "fact_partida",
               "Type": 0
             }
           ],
           "Where": [
             {
               "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "f"
-                          }
-                        },
-                        "Property": "nombre_familia"
-                      }
+                "Comparison": {
+                  "ComparisonKind": 2,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "f"
+                        }
+                      },
+                      "Property": "Total Partidas"
                     }
-                  ],
-                  "Table": {
-                    "SourceRef": {
-                      "Source": "subquery"
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "500L"
                     }
                   }
                 }

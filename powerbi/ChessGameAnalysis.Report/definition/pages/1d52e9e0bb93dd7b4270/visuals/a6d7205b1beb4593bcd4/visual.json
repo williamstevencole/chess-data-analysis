@@ -42,11 +42,11 @@
                       "Entity": "fact_partida"
                     }
                   },
-                  "Property": "Tasa Abandono Global"
+                  "Property": "% Derrota Temprana Familia"
                 }
               },
-              "queryRef": "fact_partida.Tasa Abandono Global",
-              "nativeQueryRef": "Tasa Abandono Global"
+              "queryRef": "fact_partida.% Derrota Temprana Familia",
+              "nativeQueryRef": "% Derrota Temprana Familia"
             }
           ]
         }
@@ -61,12 +61,13 @@
                     "Entity": "fact_partida"
                   }
                 },
-                "Property": "Tasa Abandono Global"
+                "Property": "% Derrota Temprana Familia"
               }
             },
             "direction": "Descending"
           }
-        ]
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {
@@ -91,6 +92,19 @@
             }
           }
         }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -100,7 +114,20 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tasa de abandono por familia'"
+                  "Value": "'Derrota temprana (antes del turno 20) por familia'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -109,5 +136,110 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "topEarly",
+        "type": "TopN",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_familia"
+              }
+            },
+            "Property": "nombre_familia"
+          }
+        },
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "subquery",
+              "Expression": {
+                "Subquery": {
+                  "Query": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "f",
+                        "Entity": "dim_familia",
+                        "Type": 0
+                      },
+                      {
+                        "Name": "p",
+                        "Entity": "fact_partida",
+                        "Type": 0
+                      }
+                    ],
+                    "Select": [
+                      {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "f"
+                            }
+                          },
+                          "Property": "nombre_familia"
+                        },
+                        "Name": "field"
+                      }
+                    ],
+                    "OrderBy": [
+                      {
+                        "Direction": 2,
+                        "Expression": {
+                          "Measure": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "p"
+                              }
+                            },
+                            "Property": "% Derrota Temprana Familia"
+                          }
+                        }
+                      }
+                    ],
+                    "Top": 10
+                  }
+                }
+              },
+              "Type": 2
+            },
+            {
+              "Name": "f",
+              "Entity": "dim_familia",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "f"
+                          }
+                        },
+                        "Property": "nombre_familia"
+                      }
+                    }
+                  ],
+                  "Table": {
+                    "SourceRef": {
+                      "Source": "subquery"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

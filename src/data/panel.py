@@ -26,8 +26,9 @@ def aperturas(filters: Filters) -> dict:
     conn = loader.get_connection()
     return {
         "kpis": queries.openings_kpis(conn, filters),
+        "global": queries.summary_kpis(conn, filters),
         "top": queries.top_families(conn, filters),
-        "profile": queries.family_profile(conn, filters),
+        "early": queries.early_abandon_by_family(conn, filters),
         "variants": queries.opening_variants(conn, filters),
     }
 
@@ -39,6 +40,7 @@ def aperturas_excel(filters: Filters) -> bytes:
         {
             "Top familias": queries.top_families(conn, filters),
             "Perfil por familia": queries.family_profile(conn, filters),
+            "Derrota temprana": queries.early_abandon_by_family(conn, filters),
             "Variantes ECO": queries.opening_variants(conn, filters),
         },
         detail=queries.detail_games(conn, filters),

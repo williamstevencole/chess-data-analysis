@@ -42,6 +42,7 @@ table dim_tiempo
 		lineageTag: 7fd65446-9976-46b6-84df-f1ba7e97c284
 		summarizeBy: none
 		sourceColumn: dia_semana
+		sortByColumn: numero_dia_semana
 
 	column es_fin_semana
 		dataType: int64

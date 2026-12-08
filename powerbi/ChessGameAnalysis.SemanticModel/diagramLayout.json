@@ -1,6 +1,113 @@
 {
   "version": "1.1.0",
-  "diagrams": [],
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 159.20604970796552
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 812.375712841621,
+            "y": -50
+          },
+          "nodeIndex": "dim_apertura",
+          "nodeLineageTag": "e97e8781-3066-4880-8c6b-d9da5d1910fd",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 224.64523330315797,
+            "y": 73.131439881195661
+          },
+          "nodeIndex": "dim_familia",
+          "nodeLineageTag": "df6b19b9-b200-480a-9700-22ac2cdf293c",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 527.70716080540694,
+            "y": 97.686748303173886
+          },
+          "nodeIndex": "dim_jugador",
+          "nodeLineageTag": "aa3b055b-322d-4d6d-8319-4e9b8cdcf765",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 666.89280310086281,
+            "y": 451.043071296363
+          },
+          "nodeIndex": "dim_ritmo",
+          "nodeLineageTag": "b4a8659d-5175-4617-95ad-324c1199c682",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 387.2745030290348,
+            "y": 631.728158320884
+          },
+          "nodeIndex": "dim_tiempo",
+          "nodeLineageTag": "99010a85-278a-4f2b-a1c1-8dd8e789aed3",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 567.49188586769446
+          },
+          "nodeIndex": "fact_participacion",
+          "nodeLineageTag": "76a195b8-e523-4be7-8510-5f5a35cfb2fc",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 336.33895145958036,
+            "y": 278.12990708822349
+          },
+          "nodeIndex": "fact_partida",
+          "nodeLineageTag": "81cfed22-6870-448b-b55e-0551aecbfba8",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 89.192590520569482,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
   "selectedDiagram": "All tables",
   "defaultDiagram": "All tables"
 }

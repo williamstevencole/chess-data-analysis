@@ -21,10 +21,10 @@
                   {
                     "value": "Cómo empezar",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "Playfair Display",
                       "fontSize": "18pt",
-                      "color": "#F4EFEA",
-                      "fontWeight": "bold"
+                      "color": "#f4efea"
                     }
                   }
                 ]
@@ -34,10 +34,10 @@
                   {
                     "value": "1  ",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "Roboto Condensed",
                       "fontSize": "14pt",
-                      "color": "#D4AF37",
-                      "fontWeight": "bold"
+                      "color": "#d4af37"
                     }
                   },
                   {
@@ -45,7 +45,7 @@
                     "textStyle": {
                       "fontFamily": "Roboto Condensed",
                       "fontSize": "14pt",
-                      "color": "#F4EFEA"
+                      "color": "#f4efea"
                     }
                   }
                 ]
@@ -55,10 +55,10 @@
                   {
                     "value": "2  ",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "Roboto Condensed",
                       "fontSize": "14pt",
-                      "color": "#D4AF37",
-                      "fontWeight": "bold"
+                      "color": "#d4af37"
                     }
                   },
                   {
@@ -66,7 +66,7 @@
                     "textStyle": {
                       "fontFamily": "Roboto Condensed",
                       "fontSize": "14pt",
-                      "color": "#F4EFEA"
+                      "color": "#f4efea"
                     }
                   }
                 ]
@@ -76,10 +76,10 @@
                   {
                     "value": "3  ",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "Roboto Condensed",
                       "fontSize": "14pt",
-                      "color": "#D4AF37",
-                      "fontWeight": "bold"
+                      "color": "#d4af37"
                     }
                   },
                   {
@@ -87,16 +87,16 @@
                     "textStyle": {
                       "fontFamily": "Roboto Condensed",
                       "fontSize": "14pt",
-                      "color": "#F4EFEA"
+                      "color": "#f4efea"
                     }
                   },
                   {
                     "value": "Exportar datos a Excel",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "Roboto Condensed",
                       "fontSize": "14pt",
-                      "color": "#F4EFEA",
-                      "fontWeight": "bold"
+                      "color": "#f4efea"
                     }
                   },
                   {
@@ -104,7 +104,7 @@
                     "textStyle": {
                       "fontFamily": "Roboto Condensed",
                       "fontSize": "14pt",
-                      "color": "#F4EFEA"
+                      "color": "#f4efea"
                     }
                   }
                 ]

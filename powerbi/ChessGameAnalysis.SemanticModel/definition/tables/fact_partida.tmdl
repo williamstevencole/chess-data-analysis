@@ -53,7 +53,7 @@ table fact_partida
 			    CALCULATE(
 			        COUNTROWS(fact_partida),
 			        fact_partida[motivo_fin] = "abandono",
-			        fact_partida[turnos] <= 15
+			        fact_partida[turnos] <= 20
 			    ),
 			    [Total Partidas],
 			    0
@@ -90,18 +90,16 @@ table fact_partida
 		lineageTag: 49626a06-ffc1-4b0c-9ede-0fd2f155aca8
 
 	measure 'Turno Critico Colapso' =
-			
 			ROUND(
 			    CALCULATE(
 			        MEDIAN(fact_partida[turnos]),
-			        fact_partida[motivo_fin] IN {"abandono", "tiempo", "jaque mate"}
+			        fact_partida[motivo_fin] = "tiempo"
 			    ),
 			    0
 			)
+		formatString: 0 "turnos"
 		displayFolder: Tiempo
 		lineageTag: eaea976c-1e1b-40cd-a341-72d4b1b55064
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Tasa Derrota Global' =
 			
@@ -115,62 +113,58 @@ table fact_partida
 		lineageTag: 7bb2e77a-801d-4eba-ae1a-9adc0a17bb41
 
 	measure 'Estructura Recomendada' =
-			
-			CALCULATE(
-			    FIRSTNONBLANK(fact_partida[Estructura ECO], 1),
-			    TOPN(
-			        1,
-			        FILTER(ALLSELECTED(fact_partida[Estructura ECO]), [Total Partidas] >= 50),
-			        [Tasa Abandono Temprano],
-			        ASC
-			    )
-			)
+			MAXX(
+			TOPN(
+			    1,
+			    FILTER(
+			        ADDCOLUMNS(
+			            SUMMARIZE(fact_partida, fact_partida[grupo_eco], dim_ritmo[tipo_ritmo]),
+			            "Partidas", CALCULATE(COUNTROWS(fact_partida)),
+			            "Derrotas", CALCULATE(COUNTROWS(fact_partida), fact_partida[resultado] = "0-1")
+			        ),
+			        [Partidas] >= 500 && fact_partida[grupo_eco] <> "sin dato" && dim_ritmo[tipo_ritmo] <> "otro"
+			    ),
+			    DIVIDE([Derrotas], [Partidas]),
+			    ASC
+			), fact_partida[grupo_eco])
 		displayFolder: Recomendaciones
-		lineageTag: 1ef05fcb-22b6-44ac-a6a4-d4d872161a66
+		lineageTag: 50ff7e03-b835-4e52-b0d4-b1fa59e17d92
 
 	measure 'Ritmo Recomendado' =
-			
-			CALCULATE(
-			    FIRSTNONBLANK(dim_ritmo[tipo_ritmo], 1),
-			    TOPN(
-			        1,
-			        FILTER(ALLSELECTED(dim_ritmo[tipo_ritmo]), [Total Partidas] >= 50),
-			        [Tasa Abandono Temprano],
-			        ASC
-			    )
-			)
+			MAXX(
+			TOPN(
+			    1,
+			    FILTER(
+			        ADDCOLUMNS(
+			            SUMMARIZE(fact_partida, fact_partida[grupo_eco], dim_ritmo[tipo_ritmo]),
+			            "Partidas", CALCULATE(COUNTROWS(fact_partida)),
+			            "Derrotas", CALCULATE(COUNTROWS(fact_partida), fact_partida[resultado] = "0-1")
+			        ),
+			        [Partidas] >= 500 && fact_partida[grupo_eco] <> "sin dato" && dim_ritmo[tipo_ritmo] <> "otro"
+			    ),
+			    DIVIDE([Derrotas], [Partidas]),
+			    ASC
+			), dim_ritmo[tipo_ritmo])
 		displayFolder: Recomendaciones
-		lineageTag: 5d3f7699-429f-452f-880e-eb64ec745679
+		lineageTag: d0f4b387-31ce-4835-997b-766ff127e008
 
 	measure 'Apertura Recomendada' =
-			
-			CALCULATE(
-			    FIRSTNONBLANK(dim_familia[nombre_familia], 1),
-			    TOPN(
-			        1,
-			        FILTER(ALLSELECTED(dim_familia[nombre_familia]), [Total Partidas] >= 50),
-			        [Tasa Abandono Temprano],
-			        ASC
-			    )
-			)
+			MAXX(
+			TOPN(
+			    1,
+			    FILTER(
+			        ADDCOLUMNS(
+			            SUMMARIZE(fact_partida, dim_familia[nombre_familia], dim_familia[lado_apertura]),
+			            "Partidas", CALCULATE(COUNTROWS(fact_partida)),
+			            "Victorias", CALCULATE(COUNTROWS(fact_partida), fact_partida[resultado] = "1-0")
+			        ),
+			        [Partidas] >= 500 && dim_familia[lado_apertura] = "blancas"
+			    ),
+			    DIVIDE([Victorias], [Partidas]),
+			    DESC
+			), dim_familia[nombre_familia])
 		displayFolder: Recomendaciones
 		lineageTag: 063e59a8-ec26-43cf-aca9-68016b4f77d2
-
-	measure 'Reduccion Estimada Abandono' = ```
-			
-			VAR TasaPromedio = [Tasa Abandono Temprano]
-			VAR TasaOptima = 
-			    MINX(
-			        FILTER(ALLSELECTED(dim_familia[nombre_familia]), [Total Partidas] >= 50),
-			        [Tasa Abandono Temprano]
-			    )
-			RETURN
-			MAX(0, TasaPromedio - TasaOptima)
-			```
-		displayFolder: Recomendaciones
-		lineageTag: 0ae6b2e6-e197-4ecf-bd6f-d763effc9db6
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Color Abandono Familia' = IF(RANKX(ALLSELECTED(dim_familia[nombre_familia]), [Tasa Abandono Global],, DESC, Dense) <= 4, "#D4AF37", "#F4EFEA")
 		displayFolder: Colores
@@ -180,6 +174,65 @@ table fact_partida
 		formatString: 0.0%
 		displayFolder: Abandono
 		lineageTag: dbb3ec31-0189-f4e5-46da-611020dabe03
+
+	measure '% Derrota Temprana Familia' =
+			IF([Total Partidas] >= 500,
+			DIVIDE(
+			    CALCULATE(
+			        COUNTROWS(fact_partida),
+			        fact_partida[motivo_fin] = "abandono",
+			        fact_partida[turnos] <= 20,
+			        fact_partida[resultado] = IF(SELECTEDVALUE(dim_familia[lado_apertura]) = "blancas", "0-1", "1-0")
+			    ),
+			    [Total Partidas],
+			    0
+			))
+		formatString: 0.0%
+		displayFolder: Abandono
+		lineageTag: 0e147f30-ed5e-46e7-92ed-5c314953595b
+
+	measure '% Derrota por Tiempo o Abandono' =
+			DIVIDE(
+			    CALCULATE(COUNTROWS(fact_partida), fact_partida[motivo_fin] IN {"tiempo", "abandono"}),
+			    [Total Partidas],
+			    0
+			)
+		formatString: 0.0%
+		displayFolder: Abandono
+		lineageTag: 2c06cdba-38fb-4c38-9bac-f9d56c8be75a
+
+	measure 'Reduccion Estimada Abandono' =
+			VAR Recomendada = [Apertura Recomendada]
+			VAR DerrotasAp = CALCULATE(COUNTROWS(fact_partida), fact_partida[resultado] = "0-1", dim_familia[nombre_familia] = Recomendada)
+			VAR PartidasAp = CALCULATE(COUNTROWS(fact_partida), dim_familia[nombre_familia] = Recomendada)
+			return IF(ISBLANK(Recomendada), BLANK(), ([% Derrota Blancas] - DIVIDE(DerrotasAp, PartidasAp)) * 100)
+		formatString: 0.0 "pts"
+		lineageTag: 0c51559f-8eac-436d-9aed-ef358563820d
+
+	measure '% Derrota Blancas' = DIVIDE(CALCULATE(COUNTROWS(fact_partida), fact_partida[resultado] = "0-1"), [Total Partidas], 0)
+		formatString: 0.0%
+		lineageTag: a19f411c-0b2d-40c0-bbee-5bac3a37403d
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'ECO Familia' = MAXX(TOPN(1, VALUES(fact_partida[codigo_eco]), CALCULATE(COUNTROWS(fact_partida)), DESC), fact_partida[codigo_eco])
+		displayFolder: Recomendaciones
+		lineageTag: 8b2f4d10-6c3a-4e9b-a1d7-3f5e2c9b7a41
+
+	measure 'Top5 Victorias Blancas' = IF(MAX(dim_familia[lado_apertura]) = "blancas" && [Total Partidas] >= 500, [% Victorias Blancas])
+		formatString: 0.0%
+		displayFolder: Recomendaciones
+		lineageTag: 5a1e7c20-3b8d-4f6e-9c21-0d4b7a6e1f01
+
+	measure 'Top5 Victorias Negras' = IF(MAX(dim_familia[lado_apertura]) = "negras" && [Total Partidas] >= 500, [% Victorias Negras])
+		formatString: 0.0%
+		displayFolder: Recomendaciones
+		lineageTag: 5a1e7c20-3b8d-4f6e-9c21-0d4b7a6e1f02
+
+	measure '% Desenlace Familia' = IF([Total Partidas] >= 500, DIVIDE([Total Partidas], CALCULATE([Total Partidas], ALL(fact_partida[motivo_fin])), 0))
+		formatString: 0.0%
+		displayFolder: Abandono
+		lineageTag: 3c9a1e77-5d2b-4f8a-9b6e-2a7d4c1f0e58
 
 	column partida_id
 		dataType: string

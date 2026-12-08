@@ -23,11 +23,11 @@
                       "Entity": "fact_partida"
                     }
                   },
-                  "Property": "% Victorias Negras"
+                  "Property": "% Victorias Blancas"
                 }
               },
-              "queryRef": "fact_partida.% Victorias Negras",
-              "nativeQueryRef": "% Victorias Negras"
+              "queryRef": "fact_partida.% Victorias Blancas",
+              "nativeQueryRef": "% Victorias Blancas"
             }
           ]
         }
@@ -62,17 +62,17 @@
             }
           },
           "selector": {
-            "metadata": "fact_partida.% Victorias Negras"
+            "metadata": "fact_partida.% Victorias Blancas"
           }
         }
       ],
       "value": [
         {
           "properties": {
-            "fontSize": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "50D"
+                  "Value": "true"
                 }
               }
             },
@@ -81,22 +81,26 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#A855F7'"
+                      "Value": "'#10B981'"
                     }
                   }
                 }
               }
             },
-            "fontFamily": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "'Playfair Display'"
+                  "Value": "30D"
+                }
+              }
+            },
+            "horizontalAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "fact_partida.% Victorias Negras"
           }
         }
       ],
@@ -131,11 +135,49 @@
                   "Value": "'Tasa de victorias de blancas'"
                 }
               }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F4EFEA'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
             }
           }
         }
       ],
       "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
         {
           "properties": {
             "show": {
@@ -162,7 +204,7 @@
                 "Entity": "fact_partida"
               }
             },
-            "Property": "% Victorias Negras"
+            "Property": "% Victorias Blancas"
           }
         },
         "type": "Advanced"

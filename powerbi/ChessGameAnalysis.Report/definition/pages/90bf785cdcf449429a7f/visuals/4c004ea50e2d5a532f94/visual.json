@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "4c004ea50e2d5a532f94",
   "position": {
-    "x": 1167.7777777777778,
-    "y": 500,
+    "x": 1168,
+    "y": 515,
     "z": 13000,
-    "height": 244.44444444444443,
-    "width": 731.11111111111109,
+    "height": 229,
+    "width": 731,
     "tabOrder": 13000
   },
   "visual": {
@@ -265,7 +265,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Riesgo de Desenlace por Fase de Turnos'"
+                  "Value": "'Riesgo de Desenlace por Fase de la Partida'"
                 }
               }
             }

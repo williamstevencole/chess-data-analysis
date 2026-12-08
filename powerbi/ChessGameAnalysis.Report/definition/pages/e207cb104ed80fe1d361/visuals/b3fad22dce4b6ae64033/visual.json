@@ -60,11 +60,11 @@
                       "Entity": "fact_partida"
                     }
                   },
-                  "Property": "Tasa Abandono Global"
+                  "Property": "% Derrota Blancas"
                 }
               },
-              "queryRef": "fact_partida.Tasa Abandono Global",
-              "nativeQueryRef": "Tasa Abandono Global"
+              "queryRef": "fact_partida.% Derrota Blancas",
+              "nativeQueryRef": "% Derrota Blancas"
             }
           ]
         }
@@ -79,7 +79,7 @@
                     "Entity": "fact_partida"
                   }
                 },
-                "Property": "Tasa Abandono Global"
+                "Property": "% Derrota Blancas"
               }
             },
             "direction": "Descending"
@@ -276,7 +276,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tasa de Abandono por Estructura ECO y Ritmo'"
+                  "Value": "'Tasa de derrota con blancas por estructura ECO y ritmo'"
                 }
               }
             }

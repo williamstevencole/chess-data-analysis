@@ -303,7 +303,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Distribucion de partidas y ritmo de juego'"
+                  "Value": "'Distribución de partidas y ritmo de juego'"
                 }
               }
             }

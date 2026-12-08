@@ -118,6 +118,37 @@ def horizontal_winrates(df, color: str = "todos") -> go.Figure:
     return fig
 
 
+def early_abandon_by_family(df) -> go.Figure:
+    if df.empty:
+        return go.Figure()
+
+    df = df.sort_values("early_loss_pct")
+    fig = go.Figure(go.Bar(
+        x=df["early_loss_pct"],
+        y=df["family"],
+        orientation="h",
+        marker_color=config.COLORS["warning"],
+        text=[f"{v:.1f}%" for v in df["early_loss_pct"]],
+        textposition="outside",
+        cliponaxis=False,
+        constraintext="none",
+        textfont=dict(size=11, color=config.COLORS["tick"]),
+        customdata=df[["partidas", "opening_side"]],
+        hovertemplate=("%{y}<br>Derrota temprana: %{x:.1f}%"
+                       "<br>Juega la familia: %{customdata[1]}"
+                       "<br>Partidas: %{customdata[0]:,}<extra></extra>"),
+    ))
+    fig.update_layout(
+        bargap=0.25,
+        uniformtext=dict(minsize=11, mode="show"),
+        showlegend=False,
+        xaxis=dict(visible=False, range=[0, max(df["early_loss_pct"].max() * 1.18, 1)]),
+        margin=dict(l=10, r=10, t=8, b=8),
+    )
+    fig.update_yaxes(automargin=True)
+    return fig
+
+
 def abandon_by_family(df, max_familias: int = 10) -> go.Figure:
     if df.empty:
         return go.Figure()

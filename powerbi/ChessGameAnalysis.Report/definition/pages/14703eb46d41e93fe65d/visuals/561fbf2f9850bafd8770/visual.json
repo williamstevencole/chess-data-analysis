@@ -83,7 +83,7 @@
                 "Property": "dia_semana"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -223,7 +223,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Actividad de Juego por Dia y Hora'"
+                  "Value": "'Actividad de Juego por Día y Hora'"
                 }
               }
             }

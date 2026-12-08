@@ -59,28 +59,32 @@
                   "Value": "true"
                 }
               }
-            }
-          }
-        },
-        {
-          "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EF4444'"
+                    }
+                  }
                 }
               }
             },
-            "customFormatString": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "''"
+                  "Value": "30D"
+                }
+              }
+            },
+            "horizontalAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "fact_partida.Turno Critico Colapso"
           }
         }
       ],
@@ -128,7 +132,25 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tasa de Derrota por Tiempo'"
+                  "Value": "'Terminan por Tiempo'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F4EFEA'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
                 }
               }
             },
@@ -170,23 +192,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "06e2533000c1afca52e7",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "fact_partida"
-              }
-            },
-            "Property": "Tasa Derrota Tiempo"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

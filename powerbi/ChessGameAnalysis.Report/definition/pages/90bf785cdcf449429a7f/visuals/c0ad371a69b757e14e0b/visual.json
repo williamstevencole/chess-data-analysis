@@ -59,28 +59,32 @@
                   "Value": "true"
                 }
               }
-            }
-          }
-        },
-        {
-          "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F59E0B'"
+                    }
+                  }
                 }
               }
             },
-            "customFormatString": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "''"
+                  "Value": "30D"
+                }
+              }
+            },
+            "horizontalAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "fact_partida.Turno Critico Colapso"
           }
         }
       ],
@@ -129,6 +133,24 @@
               "expr": {
                 "Literal": {
                   "Value": "'Turno Crítico de Colapso'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F4EFEA'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
                 }
               }
             },

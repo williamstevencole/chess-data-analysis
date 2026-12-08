@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "10c93831d00ff17c7a49",
   "position": {
-    "x": 826,
-    "y": 804,
+    "x": 408.77419354838707,
+    "y": 805.16129032258061,
     "z": 24000,
-    "height": 244.52994030030754,
-    "width": 716.299825122113,
+    "height": 232.25806451612902,
+    "width": 1489.5483870967741,
     "tabOrder": 24000
   },
   "visual": {
@@ -43,7 +43,7 @@
               },
               "queryRef": "dim_familia.nombre_familia",
               "nativeQueryRef": "family",
-              "active": false
+              "active": true
             },
             {
               "field": {
@@ -58,7 +58,7 @@
               },
               "queryRef": "dim_apertura.nombre_apertura",
               "nativeQueryRef": "Opening",
-              "active": false
+              "active": true
             }
           ]
         },
@@ -127,64 +127,7 @@
     "objects": {
       "columnFormatting": [
         {
-          "properties": {
-            "dataBars": {
-              "positiveColor": {
-                "solid": {
-                  "color": {
-                    "expr": {
-                      "Literal": {
-                        "Value": "'#F4EFEA'"
-                      }
-                    }
-                  }
-                }
-              },
-              "negativeColor": {
-                "solid": {
-                  "color": {
-                    "expr": {
-                      "Literal": {
-                        "Value": "'#F4EFEA'"
-                      }
-                    }
-                  }
-                }
-              },
-              "axisColor": {
-                "solid": {
-                  "color": {
-                    "expr": {
-                      "Literal": {
-                        "Value": "'#F4EFEA'"
-                      }
-                    }
-                  }
-                }
-              },
-              "reverseDirection": {
-                "expr": {
-                  "Literal": {
-                    "Value": "false"
-                  }
-                }
-              },
-              "hideText": {
-                "expr": {
-                  "Literal": {
-                    "Value": "false"
-                  }
-                }
-              },
-              "totalMatchingOption": {
-                "expr": {
-                  "Literal": {
-                    "Value": "1L"
-                  }
-                }
-              }
-            }
-          },
+          "properties": {},
           "selector": {
             "metadata": "fact_partida.% Victorias Blancas"
           }
@@ -252,6 +195,32 @@
             "metadata": "fact_partida.% Victorias Negras"
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {
+            "layout": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tabular'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTotals": [
+        {
+          "properties": {
+            "rowSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -261,7 +230,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Desglose de Familia a Variante Especifica (ECO)'"
+                  "Value": "'Desglose de Familia a Variante Específica (ECO)'"
                 }
               }
             }
@@ -270,5 +239,57 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "min500",
+        "type": "Advanced",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_partida"
+              }
+            },
+            "Property": "Total Partidas"
+          }
+        },
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "fact_partida",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 2,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "f"
+                        }
+                      },
+                      "Property": "Total Partidas"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "500L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "9fdd862ade5555cd740f",
   "position": {
-    "x": 392.5,
+    "x": 392,
     "y": 500,
     "z": 16000,
-    "height": 261.25,
-    "width": 731.25,
+    "height": 262,
+    "width": 732,
     "tabOrder": 16000
   },
   "visual": {
@@ -92,7 +92,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'2B2B2B'"
+                      "Value": "'38BDF8'"
                     }
                   }
                 }
@@ -110,7 +110,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'ED4833'"
+                      "Value": "'A855F7'"
                     }
                   }
                 }
@@ -119,6 +119,19 @@
           },
           "selector": {
             "metadata": "fact_partida.% Victorias Negras"
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
           }
         }
       ]
@@ -136,6 +149,19 @@
             }
           }
         }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
@@ -143,7 +169,8 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "eabf34bc085a658ce872",
+        "name": "topVol",
+        "type": "TopN",
         "field": {
           "Column": {
             "Expression": {
@@ -154,7 +181,6 @@
             "Property": "nombre_familia"
           }
         },
-        "type": "TopN",
         "filter": {
           "Version": 2,
           "From": [
@@ -213,11 +239,6 @@
             {
               "Name": "f",
               "Entity": "dim_familia",
-              "Type": 0
-            },
-            {
-              "Name": "p",
-              "Entity": "fact_partida",
               "Type": 0
             }
           ],

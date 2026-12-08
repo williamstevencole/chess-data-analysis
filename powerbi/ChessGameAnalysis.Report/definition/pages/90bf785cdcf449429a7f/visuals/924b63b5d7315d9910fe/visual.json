@@ -1,0 +1,121 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "924b63b5d7315d9910fe",
+  "position": {
+    "x": 686.92597017567141,
+    "y": 799.29908403026684,
+    "z": 24004,
+    "height": 251.93327138368954,
+    "width": 908.04725872826225,
+    "tabOrder": 23003
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_partida"
+                    }
+                  },
+                  "Property": "motivo_fin"
+                }
+              },
+              "queryRef": "fact_partida.motivo_fin",
+              "nativeQueryRef": "motivo_fin",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_ritmo"
+                    }
+                  },
+                  "Property": "tipo_ritmo"
+                }
+              },
+              "queryRef": "dim_ritmo.tipo_ritmo",
+              "nativeQueryRef": "tipo_ritmo"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_partida"
+                    }
+                  },
+                  "Property": "Promedio Turnos"
+                }
+              },
+              "queryRef": "fact_partida.Promedio Turnos",
+              "nativeQueryRef": "Promedio Turnos"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_partida"
+                  }
+                },
+                "Property": "Promedio Turnos"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Distribución de Turnos por Ritmo y Causa de Fin'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

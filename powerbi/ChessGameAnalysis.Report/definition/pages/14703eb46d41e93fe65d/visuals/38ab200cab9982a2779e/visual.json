@@ -95,7 +95,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Proporcion de Resultados por Ritmo y Tipo de Jugador'"
+                  "Value": "'Proporción de Resultados por Ritmo y Tipo de Jugador'"
                 }
               }
             }

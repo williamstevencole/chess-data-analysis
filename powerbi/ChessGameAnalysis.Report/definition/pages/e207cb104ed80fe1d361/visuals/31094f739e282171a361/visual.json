@@ -20,28 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_apertura"
+                      "Entity": "dim_familia"
                     }
                   },
-                  "Property": "nombre_apertura"
+                  "Property": "nombre_familia"
                 }
               },
-              "queryRef": "dim_apertura.nombre_apertura",
-              "nativeQueryRef": "Opening"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_partida"
-                    }
-                  },
-                  "Property": "codigo_eco"
-                }
-              },
-              "queryRef": "fact_partida.codigo_eco",
-              "nativeQueryRef": "ECO"
+              "queryRef": "dim_familia.nombre_familia",
+              "nativeQueryRef": "nombre_familia"
             },
             {
               "field": {
@@ -51,11 +37,25 @@
                       "Entity": "fact_partida"
                     }
                   },
-                  "Property": "% Victorias Negras"
+                  "Property": "ECO Familia"
                 }
               },
-              "queryRef": "fact_partida.% Victorias Negras",
-              "nativeQueryRef": "% Victorias Negras"
+              "queryRef": "fact_partida.ECO Familia",
+              "nativeQueryRef": "ECO Familia"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_partida"
+                    }
+                  },
+                  "Property": "Top5 Victorias Negras"
+                }
+              },
+              "queryRef": "fact_partida.Top5 Victorias Negras",
+              "nativeQueryRef": "Top5 Victorias Negras"
             }
           ]
         }
@@ -70,7 +70,7 @@
                     "Entity": "fact_partida"
                   }
                 },
-                "Property": "% Victorias Negras"
+                "Property": "Top5 Victorias Negras"
               }
             },
             "direction": "Descending"
@@ -140,7 +140,20 @@
             }
           },
           "selector": {
-            "metadata": "fact_partida.% Victorias Negras"
+            "metadata": "fact_partida.Top5 Victorias Negras"
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
           }
         }
       ]
@@ -165,7 +178,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "12e8e0662fead8f06ce2",
+        "name": "top5Negras",
         "field": {
           "Column": {
             "Expression": {
@@ -191,6 +204,11 @@
                         "Name": "f",
                         "Entity": "dim_familia",
                         "Type": 0
+                      },
+                      {
+                        "Name": "p",
+                        "Entity": "fact_partida",
+                        "Type": 0
                       }
                     ],
                     "Select": [
@@ -210,18 +228,13 @@
                       {
                         "Direction": 2,
                         "Expression": {
-                          "Aggregation": {
+                          "Measure": {
                             "Expression": {
-                              "Column": {
-                                "Expression": {
-                                  "SourceRef": {
-                                    "Source": "f"
-                                  }
-                                },
-                                "Property": "nombre_familia"
+                              "SourceRef": {
+                                "Source": "p"
                               }
                             },
-                            "Function": 3
+                            "Property": "Top5 Victorias Negras"
                           }
                         }
                       }
@@ -263,8 +276,7 @@
               }
             }
           ]
-        },
-        "howCreated": "User"
+        }
       }
     ]
   }

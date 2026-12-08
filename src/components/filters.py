@@ -27,6 +27,9 @@ def filter_key(f: Filters) -> tuple[str, str, str, str, str, str]:
 RITMOS = tuple(t for t in config.TC_ORDER if t != "otro")
 
 
+NIVEL_DEFECTO = config.ELO_ORDER[0]
+
+
 def _ritmos() -> tuple[str, ...]:
     elegidos = st.session_state.get("f_tc") or []
     return tuple(t for t in config.TC_ORDER if t in elegidos)
@@ -35,6 +38,11 @@ def _ritmos() -> tuple[str, ...]:
 def _bandas() -> tuple[str, ...]:
     elegidas = st.session_state.get("f_elo") or []
     return tuple(b for b in config.ELO_ORDER if b in elegidas)
+
+
+def _nivel() -> tuple[str, ...]:
+    """Tipo de jugador único (una banda) para las pestañas de preguntas."""
+    return (st.session_state.get("f_nivel", NIVEL_DEFECTO),)
 
 
 def _color() -> str:
@@ -56,7 +64,7 @@ def current_filters(active_tab: str = "panorama") -> Filters:
         turn_min=turnos[0],
         turn_max=turnos[1],
         tc_types=_ritmos(),
-        elo_bands=_bandas(),
+        elo_bands=_bandas() if active_tab == "panorama" else _nivel(),
         color=_color() if active_tab == "aperturas" else "todos",
         families=() if active_tab == "panorama" else _familia(),
         side=(st.session_state.get("f_side", "Blancas").lower()
@@ -70,6 +78,7 @@ def _reiniciar() -> None:
     st.session_state["f_turn"] = DEFAULT_TURNOS
     st.session_state["f_tc"] = []
     st.session_state["f_elo"] = []
+    st.session_state["f_nivel"] = NIVEL_DEFECTO
     st.session_state["f_color"] = []
     st.session_state["f_family"] = "Todas"
     st.session_state["f_view"] = "General"
@@ -119,6 +128,7 @@ def render_card(active_tab: str = "panorama") -> Filters:
             st.markdown('<div class="slider-ends"><span>Min</span><span>Max</span></div>',
                         unsafe_allow_html=True)
 
+        st.session_state.setdefault("f_nivel", NIVEL_DEFECTO)
         st.markdown('<div class="filter-section">Ritmo de juego</div>',
                     unsafe_allow_html=True)
         st.pills("Ritmo de juego", RITMOS, selection_mode="multi", key="f_tc",
@@ -126,9 +136,14 @@ def render_card(active_tab: str = "panorama") -> Filters:
 
         st.markdown('<div class="filter-section">Tipo de Jugador</div>',
                     unsafe_allow_html=True)
-        st.pills("Tipo de jugador", config.ELO_ORDER, selection_mode="multi",
-                 key="f_elo", format_func=lambda b: b[0].upper() + b[1:],
-                 label_visibility="collapsed")
+        if active_tab == "panorama":
+            st.pills("Tipo de jugador", config.ELO_ORDER, selection_mode="multi",
+                     key="f_elo", format_func=lambda b: b[0].upper() + b[1:],
+                     label_visibility="collapsed")
+        else:
+            st.selectbox("Tipo de jugador", config.ELO_ORDER, key="f_nivel",
+                         format_func=lambda b: b[0].upper() + b[1:],
+                         label_visibility="collapsed")
 
         if active_tab == "aperturas":
             st.markdown('<div class="filter-section">Color de piezas</div>',
