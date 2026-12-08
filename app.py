@@ -26,9 +26,9 @@ def main() -> None:
     load()
     plotly_theme.register()
 
-    if not loader.parquet_exists():
+    if not loader.model_exists():
         st.error(
-            "Falta el cache de datos. Ejecuta `python scripts/build_cache.py` "
+            "Falta el modelo de datos. Ejecuta `make data` "
             "antes de abrir el dashboard."
         )
         return

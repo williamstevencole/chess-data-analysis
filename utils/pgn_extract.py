@@ -13,7 +13,7 @@ def convertir_pgn_a_csv(pgn_path, output_path, limite=None, progreso: int = 100_
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
-    campos = CABECERAS + ["ply", "is_mate"]
+    campos = CABECERAS + ["turnos", "is_mate"]
     n = 0
 
     with output_path.open("w", encoding="utf-8", newline="") as fout:
@@ -50,7 +50,7 @@ def extras_desde_pgn(pgn_path, sitios, progreso: int = 100_000) -> pd.DataFrame:
         sitio = headers.get("Site")
         if sitio in pendientes:
             ply, mate = ply_y_mate(movetext)
-            filas.append({"Site": sitio, "ply": ply, "is_mate": mate})
+            filas.append({"Site": sitio, "turnos": ply / 2, "is_mate": mate})
             pendientes.discard(sitio)
         headers, movetext = {}, []
         if progreso and leidas % progreso == 0:
@@ -71,4 +71,4 @@ def extras_desde_pgn(pgn_path, sitios, progreso: int = 100_000) -> pd.DataFrame:
             cerrar_partida()
 
     print(f"[✔] {len(filas):,} partidas enriquecidas de {leidas:,} leídas")
-    return pd.DataFrame(filas, columns=["Site", "ply", "is_mate"])
+    return pd.DataFrame(filas, columns=["Site", "turnos", "is_mate"])

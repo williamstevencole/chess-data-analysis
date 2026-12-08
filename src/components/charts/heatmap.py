@@ -8,7 +8,7 @@ ESCALA = [[0, "#1B2024"], [0.25, "#1F2A2C"], [0.5, "#1B4A3E"],
 
 def render(df) -> go.Figure:
     matriz = (
-        df.pivot_table(index="weekday", columns="hour", values="partidas",
+        df.pivot_table(index="numero_dia_semana", columns="hora_utc", values="partidas",
                        aggfunc="sum", fill_value=0)
         .reindex(index=range(7), columns=range(24), fill_value=0)
     )

@@ -31,16 +31,16 @@ def render(filters: Filters) -> None:
 
     kpi.row([
         ("Volumen total de partidas", _fmt_int(kpis["total"]), config.COLORS["gold"]),
-        ("Tasa de victorias de blancas", _pct(kpis["white_win_pct"]), config.COLORS["accent"]),
-        ("Tasa de victorias de negras", _pct(kpis["black_win_pct"]), config.COLORS["black"]),
-        ("Promedio de turnos por partida", f"{kpis['avg_turns']:.0f}", config.COLORS["gold"]),
+        ("Tasa de victorias de blancas", _pct(kpis["pct_victorias_blancas"]), config.COLORS["accent"]),
+        ("Tasa de victorias de negras", _pct(kpis["pct_victorias_negras"]), config.COLORS["black"]),
+        ("Promedio de turnos por partida", f"{kpis['promedio_turnos']:.0f}", config.COLORS["gold"]),
     ])
 
     izquierda, derecha = st.columns(2, gap="small")
     with izquierda:
         with chart_card("Distribución de partidas y ritmo de juego", "donut"):
             st.plotly_chart(
-                donut.render(data["by_tc"], "tc_type", "partidas"),
+                donut.render(data["by_tc"], "tipo_ritmo", "partidas"),
                 width="stretch", config=PLOT, theme=None, height="stretch",
             )
     with derecha:

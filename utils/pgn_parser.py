@@ -9,21 +9,14 @@ from .pgn_io import abrir_pgn
 RESULTADOS = {"1-0", "0-1", "1/2-1/2", "*"}
 
 CABECERAS = [
-    "Event",
     "Site",
-    "Date",
     "UTCDate",
     "UTCTime",
-    "Round",
     "White",
     "Black",
     "Result",
     "WhiteElo",
     "BlackElo",
-    "WhiteRatingDiff",
-    "BlackRatingDiff",
-    "WhiteTitle",
-    "BlackTitle",
     "ECO",
     "Opening",
     "TimeControl",
@@ -68,7 +61,7 @@ def iterar_partidas_pgn(pgn_path):
 def fila_desde_partida(headers, movetext):
     fila = {cabecera: headers.get(cabecera, "") for cabecera in CABECERAS}
     ply, mate = ply_y_mate(movetext)
-    fila["ply"] = ply
+    fila["turnos"] = ply / 2
     fila["is_mate"] = mate
     return fila
 

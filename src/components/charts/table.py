@@ -8,13 +8,13 @@ NEGRAS = "Tasa de Victoria Negras (%)"
 ABANDONO = "Tasa de Abandono (%)"
 
 RENOMBRES = {
-    "ECO": "ECO",
-    "family": "Familia (family)",
-    "Opening": "Variante (Opening)",
+    "codigo_eco": "Código ECO",
+    "familia": "Familia",
+    "apertura": "Variante",
     "partidas": PARTIDAS,
-    "white_pct": BLANCAS,
-    "black_pct": NEGRAS,
-    "abandon_pct": ABANDONO,
+    "pct_victorias_blancas": BLANCAS,
+    "pct_victorias_negras": NEGRAS,
+    "pct_abandono": ABANDONO,
 }
 
 

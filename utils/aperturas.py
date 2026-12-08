@@ -4,8 +4,8 @@ NEGRAS_MARCAS = ("Defense", "Declined", "Accepted", "Countergambit", "Counteratt
 NEGRAS_EXTRA = ("Englund Gambit", "Benko Gambit", "Latvian Gambit", "Elephant Gambit")
 
 
-def eco_group(eco) -> str:
-    codigo = str(eco)
+def eco_group(codigo_eco) -> str:
+    codigo = str(codigo_eco)
     if len(codigo) != 3 or codigo[0] not in "ABCDE" or not codigo[1:].isdigit():
         return "sin dato"
     letra, numero = codigo[0], int(codigo[1:])
@@ -20,8 +20,8 @@ def eco_group(eco) -> str:
     return "Semicerradas"
 
 
-def opening_side(family) -> str:
-    nombre = str(family)
+def opening_side(nombre_familia) -> str:
+    nombre = str(nombre_familia)
     if nombre in NEGRAS_EXTRA or any(m in nombre for m in NEGRAS_MARCAS):
         return "negras"
     return "blancas"
@@ -34,10 +34,10 @@ DESENLACES = {
 }
 
 
-def desenlace(result, ended_by, color: str) -> str:
-    if result == "1/2-1/2":
+def desenlace(resultado, motivo_fin, color: str) -> str:
+    if resultado == "1/2-1/2":
         return "Tablas"
-    if result not in ("1-0", "0-1") or ended_by not in DESENLACES:
+    if resultado not in ("1-0", "0-1") or motivo_fin not in DESENLACES:
         return "Otro"
-    gana = result == ("1-0" if color == "blancas" else "0-1")
-    return DESENLACES[ended_by][0 if gana else 1]
+    gana = resultado == ("1-0" if color == "blancas" else "0-1")
+    return DESENLACES[motivo_fin][0 if gana else 1]

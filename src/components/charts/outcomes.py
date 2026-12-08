@@ -35,11 +35,11 @@ def _tono(parte: float) -> str:
 
 
 def family_table(df) -> str:
-    columnas = [c for c in df.columns if c not in ("family", "partidas")]
+    columnas = [c for c in df.columns if c not in ("familia", "partidas")]
     techo = float(df[columnas].max().max()) or 1
     cabecera = "".join(f"<th>{html.escape(c)}</th>" for c in columnas)
     filas = "".join(
-        f"<tr><th>{html.escape(fila['family'])}</th>"
+        f"<tr><th>{html.escape(fila['familia'])}</th>"
         + "".join(
             f'<td style="background:{_tono(fila[c] / techo)}">{fila[c]:.1f}%</td>'
             for c in columnas)
@@ -78,10 +78,10 @@ def phase_lines(df) -> go.Figure:
 
 
 def turn_boxes(df) -> go.Figure:
-    ritmos = [t for t in config.TC_ORDER if t in set(df["tc_type"])]
+    ritmos = [t for t in config.TC_ORDER if t in set(df["tipo_ritmo"])]
     fig = go.Figure()
     for o in CAUSAS:
-        parte = df[df["ended_by"] == o].set_index("tc_type")
+        parte = df[df["motivo_fin"] == o].set_index("tipo_ritmo")
         parte = parte.reindex([t for t in ritmos if t in parte.index])
         if parte.empty:
             continue

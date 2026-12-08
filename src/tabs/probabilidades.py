@@ -21,14 +21,14 @@ def render(filters: Filters) -> None:
         st.warning("No hay partidas con estos filtros. Prueba a ampliarlos.")
         return
 
-    critico = kpis["critical_turn"]
+    critico = kpis["turno_critico"]
     general = filters.view == "general"
     kpi.row([
         ("Terminan por Tiempo" if general else "Pierdes por Tiempo",
-         f"{kpis['time_pct']:.1f}%", config.COLORS["warning"],
+         f"{kpis['pct_tiempo']:.1f}%", config.COLORS["warning"],
          "Del total de partidas" if general else f"Jugando con {filters.view}"),
         ("Terminan por Abandono" if general else "Pierdes por Abandono",
-         f"{kpis['abandon_pct']:.1f}%", config.COLORS["warning"],
+         f"{kpis['pct_abandono']:.1f}%", config.COLORS["warning"],
          "Rendición voluntaria"),
         ("Turno Crítico de Colapso",
          "—" if critico is None else f"{critico:.0f} turnos",
