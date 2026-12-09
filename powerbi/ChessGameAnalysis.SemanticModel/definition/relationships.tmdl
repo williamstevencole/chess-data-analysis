@@ -6,10 +6,6 @@ relationship 77e68770-25b5-4e97-9003-5c4c30d27eed
 	fromColumn: fact_partida.apertura_id
 	toColumn: dim_apertura.apertura_id
 
-relationship cf62e9a9-ced3-42c6-8707-0ea7115bc0c2
-	fromColumn: fact_partida.familia_id
-	toColumn: dim_familia.familia_id
-
 relationship 81ca71a2-9082-403c-bab1-647639976cae
 	fromColumn: fact_partida.ritmo_id
 	toColumn: dim_ritmo.ritmo_id
@@ -21,4 +17,8 @@ relationship 6d47b05a-b5c6-43ec-a760-605f66855bcd
 relationship 6e69738f-880f-4a09-9e41-8135153098d4
 	fromColumn: fact_participacion.jugador_id
 	toColumn: dim_jugador.jugador_id
+
+relationship 3b8f2d1e-5a7c-4e9b-9d62-8c1f0a4e7b35
+	fromColumn: dim_apertura.familia_id
+	toColumn: dim_familia.familia_id
 
