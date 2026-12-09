@@ -1,6 +1,6 @@
 import streamlit as st
 
-MANUAL = "https://heyzine.com/flip-book/059238a6a9.html#page/1"
+MANUAL = "https://heyzine.com/flip-book/69cf339a9a.html#page/1"
 
 
 def render(_filters=None) -> None:
