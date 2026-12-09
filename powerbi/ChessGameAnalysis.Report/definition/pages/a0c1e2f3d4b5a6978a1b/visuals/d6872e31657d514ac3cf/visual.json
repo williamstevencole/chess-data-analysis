@@ -47,7 +47,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'INICIO:'"
+                  "Value": "'INICIO'"
                 }
               }
             },

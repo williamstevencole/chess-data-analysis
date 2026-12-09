@@ -213,13 +213,6 @@ table fact_partida
 		formatString: 0.0%
 		lineageTag: a19f411c-0b2d-40c0-bbee-5bac3a37403d
 
-	measure '% Derrota Blancas Min500' = IF([Total Partidas] >= 500, [% Derrota Blancas])
-		formatString: 0.0%
-		displayFolder: Recomendaciones
-		lineageTag: 7d2e5b1a-4c8f-4e6a-9b3d-1f0a2c5e8b71
-
-		annotation PBI_FormatHint = {"isCustom":true}
-
 	measure 'ECO Familia' = MAXX(TOPN(1, VALUES(fact_partida[codigo_eco]), CALCULATE(COUNTROWS(fact_partida)), DESC), fact_partida[codigo_eco])
 		displayFolder: Recomendaciones
 		lineageTag: 8b2f4d10-6c3a-4e9b-a1d7-3f5e2c9b7a41
@@ -238,6 +231,13 @@ table fact_partida
 		formatString: 0.0%
 		displayFolder: Abandono
 		lineageTag: 3c9a1e77-5d2b-4f8a-9b6e-2a7d4c1f0e58
+
+	measure '% Derrota Blancas Min500' = IF([Total Partidas] >= 500, [% Derrota Blancas])
+		formatString: 0.0%
+		displayFolder: Recomendaciones
+		lineageTag: 7d2e5b1a-4c8f-4e6a-9b3d-1f0a2c5e8b71
+
+		annotation PBI_FormatHint = {"isCustom":true}
 
 	column partida_id
 		dataType: string

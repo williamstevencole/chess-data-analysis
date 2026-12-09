@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "81b156fbb9887d14255f",
+  "name": "50d9fa860b0662c3f6c5",
   "position": {
     "x": 20,
     "y": 146,
-    "z": 19000,
+    "z": 24005,
     "height": 26,
     "width": 420,
-    "tabOrder": 19000
+    "tabOrder": 23004
   },
   "visual": {
     "visualType": "textbox",
@@ -47,7 +47,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'TITULO PESTANA ACTUAL'"
+                  "Value": "'TITULO PESTAÑA ACTUAL'"
                 }
               }
             },
@@ -61,7 +61,7 @@
           }
         }
       ],
-      "border": [
+      "background": [
         {
           "properties": {
             "show": {
@@ -74,7 +74,7 @@
           }
         }
       ],
-      "background": [
+      "border": [
         {
           "properties": {
             "show": {

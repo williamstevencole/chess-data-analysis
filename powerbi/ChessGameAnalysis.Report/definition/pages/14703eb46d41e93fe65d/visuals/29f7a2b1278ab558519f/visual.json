@@ -47,7 +47,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'TITULO PESTANA ACTUAL'"
+                  "Value": "'TITULO PESTAÑA ACTUAL'"
                 }
               }
             },
